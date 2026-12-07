@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\newcommand{\KG}{K_G}\newcommand{\E}{\mathbb{E}}\newcommand{\R}{\mathbb{R}}\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Bounds for the Grothendieck constants of finite order}\\[5pt]
+{\large Upper bounds for $\KG(3)$ and $\KG(4)$ by smoothing and cleaning a mixture of local strategies;\\[1pt]
+the Bene--V\'ertesi conjecture in dimensions 3 to 12\\[1pt] and closed-form lower bounds for $\KG(d)$ in every dimension $d\ge4$}\\[8pt]
+Prospe Labs. Version 1, 7 December 2026.\\
+Contact: prospedesk@gmail.com
+\end{center}
+
+\noindent\textbf{Status.} Computer-assisted proofs, produced with AI systems under human direction, in exchange with an academic
+mathematician. The reported numerical bounds have the cross-checks listed in Section~7. Every acceptance decision uses exact rationals,
+rigorous intervals, or binary64 operations with a proved error bound; exploratory floating-point computations are not used to certify
+signs. The upper bounds (Part~I) have been public since 1~December 2026, with their verifier and data~\cite{W}. The lower bounds
+(Part~II) are new: the complete proofs are Appendices~B to~E. The exact rational inputs of the certificates of Appendices~C and~D are in a
+supplementary table (\texttt{entradas-CD.json}); those appendices say how to read it. The accepted boxes of the search of Appendix~E are
+in a second supplementary file (\texttt{caixas-E.json}); Appendix~E gives the starting boxes and the splitting rule, so the search
+trees can be rebuilt. The supplement also contains the programs that read both files and a short guide to checking the paper. \emph{No external mathematician has refereed the proofs.} Please treat this as a claim to be checked. In each part and in each
+appendix we say what is proved by hand and what is a finite computation.
+
+\section*{0. Results}
+For an integer $d\ge2$, the Grothendieck constant of order $d$, $\KG(d)$, is the least $K$ such that
+$\sum_{ij}M_{ij}\langle x_i,y_j\rangle\le K\max_{a_i,b_j=\pm1}\sum_{ij}M_{ij}a_ib_j$ for every real matrix $M$ and all unit vectors
+$x_i,y_j\in\R^d$. It is non-decreasing in $d$, and its value is not known for any $d\ge3$. In physics, $1/\KG(3)$ is exactly the largest
+weight $p$ for which the two-qubit Werner state has a local hidden-variable model for all projective measurements~\cite{AGT}.
+
+\smallskip\noindent\textbf{Upper bounds.} Our upper bounds are obtained by \emph{exhibiting} a local model whose correlation is exactly
+$v\,\langle x,y\rangle$; then $\KG(d)\le1/v$. Explicit strategies give a correlation with a large linear part and a tail of higher spherical
+harmonics. Theorem~\ref{W} says what to do with the tail: \emph{smooth} it with a non-negative polynomial kernel, which kills every harmonic
+above a chosen degree at the price of a factor $t^*<1$; then \emph{cancel} the finitely many harmonics that remain, one by one, with Krivine's
+construction, at the price of a factor $1+\Gamma$. Nothing has to vanish exactly, and both prices are explicit.
+
+\begin{theorem}[upper bounds]\label{U} $\KG(3)\le1.4451349$ and $\KG(4)\le1.5192663$.\end{theorem}
+\noindent The proof is Theorem~\ref{W}, about one page and checkable by hand, applied to two explicit mixtures of strategies (hemispheres whose
+equator is a wave); the numerical inputs are enclosed rigorously (Sections I.5 and I.7).
+
+\smallskip\noindent\textbf{Lower bounds.}
+For the kernel $G_\mu=\Pi_1-\mu\,\Pi_3$ on $S^{d-1}$ (projections on spherical harmonics of degree 1 and 3; the cubic kernel of Bene and
+V\'ertesi~\cite{BV} up to normalisation), let $H_d(\mu)$ be the value of the hemisphere pair $a=b=\sgn(x_d)$ and
+$\mu_*(d)=\dfrac{2(d+1)(d+3)}{(d+4)(3d+7)}$ the weight at which its second variation degenerates.
+
+\begin{theorem}[thresholds]\label{A} For $d=3,4,\dots,12$ and $0\le\mu\le\mu_*(d)$, the hemisphere pair maximises
+$|\langle a_1,b_1\rangle-\mu\langle a_3,b_3\rangle|$ over all measurable $a,b:S^{d-1}\to[-1,1]$ ($a$ and $b$ may be different); for $\mu>\mu_*(d)$ it does not.
+This is Conjecture~1 of~\cite{BV} (continuous setting) in dimensions 3 to 12: in the normalisation of~\cite{BV}, $G_\mu(t)=d\,(1+\mu(d+4)/2)\,(t-c\,t^3)$ with
+$c=\mu(d+2)(d+4)/(6+3\mu(d+4))$, an increasing change of parameter (its derivative in $\mu$ is $6(d+2)(d+4)/(6+3\mu(d+4))^2>0$) that sends $\mu_*(d)$ to their $c_*(d)=(d+1)(d+3)/(3(d+5))$. Consequently
+\[ \KG(d)\ \ge\ \frac1{H_d(\mu_*(d))}=\frac{3(d-1)^2(d+1)(3d+7)}{4\,\rho_d^2\,d(d+2)(2d+3)},\qquad \rho_d=\frac{2\,\Gamma(d/2)}{\sqrt\pi\,\Gamma((d-1)/2)},\qquad 3\le d\le12 . \]
+\end{theorem}
+\begin{theorem}[all dimensions]\label{B} For every integer $d\ge6$ and $0\le\mu\le1/2$ the hemisphere pair is optimal, and
+\[ \KG(d)\ \ge\ \frac1{H_d(1/2)}=\frac{12(d^2-1)^2}{\rho_d^2\,d\,(11d^2+21d+16)}\ \longrightarrow\ \frac{6\pi}{11}\quad(d\to\infty). \]
+At $\mu=1/2$ the statement is false for $d=3,4,5$.
+\end{theorem}
+\begin{theorem}[fourth order at the threshold]\label{C} Let $Y$ be a cubic harmonic on $S^{d-2}$ with $\E Y^2=1$, $\kappa=\E Y^4$ and
+$p_2=\|\Pi_2(Y^2)\|^2$. For $a=\sgn(t-\epsilon Y(\omega))$, $b=\sgn(t+\epsilon Y(\omega))$ and $\mu=\mu_*(d)$, in every dimension $d\ge3$,
+\[ \langle a_1,b_1\rangle-\mu\langle a_3,b_3\rangle-H_d(\mu)\;=\;-\rho_d^2\,\frac{d(d+2)}{(d-1)(3d+7)}\Big[2+\frac{d+6}{3}\,\kappa+\frac{d+3}{2}\,p_2\Big]\epsilon^4+O(\epsilon^6). \]
+So along these pairs the threshold is non-degenerate at fourth order in every dimension: no small rival of this form appears before $\mu_*(d)$.
+\end{theorem}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cllp{5.2cm}@{}}\toprule
+$d$ & proved for $\mu\le$ & $\KG(d)\ge$ & best published lower bound known to us\\\midrule
+3 & $3/7=\mu_*(3)$ & $1.422222$ & $1.4406358$ \cite{Lem} (not improved)\\
+4 & $35/76=\mu_*(4)$ & $1.498315$ & $1.486092$ \cite{MBDV}\\
+5 & $16/33=\mu_*(5)$ & $1.547252$ & $1.499365$ \cite{Lem}\\
+6 & $63/125=\mu_*(6)$ & $1.581281$ & $1.499365$ \cite{Lem}\\
+7 & $40/77=\mu_*(7)$ & $1.606274$ & $1.499667$ \cite{MBDV}\\
+8 & $33/62=\mu_*(8)$ & $1.625390$ & $1.499667$ \cite{MBDV}\\
+9 & $120/221=\mu_*(9)$ & $1.640474$ & $1.499667$ \cite{MBDV}\\
+10 & $143/259=\mu_*(10)$ & $1.652675$ & $1.499667$ \cite{MBDV}\\
+11 & $14/25=\mu_*(11)$ & $1.662743$ & $1.501088$ \cite{BBT}\\
+12 & $195/344=\mu_*(12)$ & $1.671191$ & $1.506763$ \cite{BBT}\\
+\midrule
+16 & $1/2$ & $1.671191$ (from $d=12$) & $1.522499$ \cite{BBT}\\
+24 & $1/2$ & $1.682926$ & $1.538419$ \cite{BBT}\\
+32 & $1/2$ & $1.690844$ & $1.546447$ \cite{BBT}\\
+64 & $1/2$ & $1.702422$ & $1.558573$ \cite{BBT}\\
+$d\to\infty$ & $1/2$ & $6\pi/11>1.713595$ & see Section 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Decimal values of lower bounds are rounded down, those of upper bounds up. The values for $d=4,5$ coincide with the conditional candidates of~\cite{BV}, as they must. For $13\le d\le17$ the bound of
+$d=12$ (monotonicity of $\KG(d)$) is better than $1/H_d(1/2)$.
+
+\smallskip\noindent\textbf{The two sides together.} With the lower bound of~\cite{Lem} for $d=3$,
+\[ 1.44063580<\KG(3)\le1.4451349,\qquad\qquad 1.501726<\KG(4)\le1.5192663 , \]
+and for $d=4$ both bounds are proved here: the lower one is $\KG(4)\ge10000/6659$, proved in Appendix~E at the weight $\mu=99/200$,
+above the hemisphere threshold (at the threshold itself the bound is $1.498315$). By~\cite{AGT}, the upper bound for $\KG(3)$ says that the Werner state
+has a local hidden-variable model for all projective measurements up to weight $0.6919769$ (Corollary~\ref{CW}).
+
+\bigskip
+\begin{center}{\large\bfseries Part I. Upper bounds: the window theorem}\end{center}
+\noindent Notation is local to each part.
+
+\section*{I.1 Setting}
+A \emph{local model} on the sphere $S^2$ is a probability space $(\Lambda,P)$ with measurable $a,b:S^2\times\Lambda\to\{-1,1\}$; its
+correlation is $E(x,y)=\int a(x,\lambda)\,b(y,\lambda)\,dP(\lambda)$. Mixtures of local models are local models, and so is
+$(a(Rx,\lambda),b(Ry,\lambda))$ with $R$ a Haar-random rotation.
+
+\smallskip\noindent\textbf{Fact 0.} \emph{If a local model has $E(x,y)=v\langle x,y\rangle$ for all $x,y$, with $v>0$, then $\KG(3)\le1/v$.}
+Indeed $v\sum M_{ij}\langle x_i,y_j\rangle=\int\sum M_{ij}\,a(x_i,\lambda)b(y_j,\lambda)\,dP(\lambda)\le\max_{a,b=\pm1}\sum M_{ij}a_ib_j$.
+
+\smallskip Let $\sigma$ be the uniform probability measure on $S^2$, $P_n$ the Legendre polynomials ($P_n(1)=1$), and $(Y_{nk})_k$ an
+orthonormal basis of the spherical harmonics of degree $n$. For bounded measurable $a,b$ on $S^2$, with $\hat a_{nk}=\int aY_{nk}\,d\sigma$,
+the addition theorem gives
+\begin{equation}\label{zonal}
+\int a(Rx)\,b(Ry)\,dR=\sum_{n\ge0}c_n(a,b)\,P_n(\langle x,y\rangle),\qquad c_n(a,b)=\sum_k\hat a_{nk}\hat b_{nk}.
+\end{equation}
+If $a$ is odd, $a(-x)=-a(x)$, then $c_n(a,b)=0$ for every even $n$.
+
+\section*{I.2 Two classical ingredients}
+\begin{lemma}[non-negative smoothing; Szeg\H{o}'s kernel]\label{L1}
+Let $N\ge2$, let $t^*$ be the largest zero of $P_N$, $q=P_N/(t-t^*)$ and $k=q^2/\!\int_{-1}^1q^2\,\tfrac{dt}2$. Put
+$\mu_n=\int_{-1}^1k\,P_n\,\tfrac{dt}2$. Then {\rm(i)} $\mu_0=1$ and $|\mu_n|\le1$; {\rm(ii)} $\mu_n=0$ for $n\ge2N-1$; {\rm(iii)} $\mu_1=t^*$;
+{\rm(iv)} if a local model has correlation $\sum_nc_nP_n(\langle x,y\rangle)$, there is a local model with correlation
+$\sum_n\mu_nc_nP_n(\langle x,y\rangle)$.
+\end{lemma}
+\begin{proof}
+$k\ge0$ is a polynomial of degree $2N-2$ with $\int k\,\tfrac{dt}2=1$. (i) $|P_n|\le1$ on $[-1,1]$. (ii) Orthogonality.
+(iii) The Gauss rule with the $N$ zeros of $P_N$ is exact up to degree $2N-1$, and $q$ vanishes at every node except $t^*$; so, with
+$\lambda^*$ the weight of the node $t^*$, $\int tq^2=\lambda^*t^*q(t^*)^2$ and $\int q^2=\lambda^*q(t^*)^2$.
+(iv) Alice replaces her input $x$ by a random point $x'$ with density $k(\langle x,x'\rangle)$ with respect to $\sigma$, drawn with fresh
+randomness, and answers as before. By the Funk--Hecke formula the correlation becomes $\sum\mu_nc_nP_n(\langle x,y\rangle)$.
+\end{proof}
+
+\begin{lemma}[pure columns; Krivine's construction]\label{L2}
+For every $n\ge1$ and every real $\eta$ with $|\eta|\le\eta_K:=\frac2\pi\ln(1+\sqrt2)=0.56109985\ldots$ there is a local model on $S^2$ whose
+correlation is exactly $\eta\,P_n(\langle x,y\rangle)$.
+\end{lemma}
+\begin{proof}
+By the addition theorem there are unit vectors $\Phi_n(x)$ with $\langle\Phi_n(x),\Phi_n(y)\rangle=P_n(\langle x,y\rangle)$.
+Let $c=\ln(1+\sqrt2)$, so $\sinh c=1$, and $a_j=c^{2j+1}/(2j+1)!$. On the direct sum of the odd tensor powers of $\R^{2n+1}$ put
+$S(u)=\bigoplus_j\sqrt{a_j}\,u^{\otimes(2j+1)}$ and $T(v)=\bigoplus_j(-1)^j\sqrt{a_j}\,v^{\otimes(2j+1)}$. For unit $u,v$:
+$\|S(u)\|^2=\|T(v)\|^2=\sinh c=1$ and $\langle S(u),T(v)\rangle=\sin(c\langle u,v\rangle)$. With $G$ an isonormal Gaussian process, Alice answers
+$\sgn G(S(\Phi_n(x)))$ and Bob $\sgn G(T(\Phi_n(y)))$. By Grothendieck's identity the correlation is
+$\frac2\pi\arcsin(\sin(cP_n))=\frac{2c}\pi P_n$, because $|cP_n|\le c<\pi/2$. For smaller $|\eta|$, dilute with independent fair coins; for
+$\eta<0$, Bob flips his sign.
+\end{proof}
+\noindent We use $\eta=561/1000$. That $561/1000\le\eta_K$ is the inequality $\sinh(0.561\cdot\pi/2)\le1$, checked with exact fractions.
+
+\section*{I.3 The window theorem}
+\begin{theorem}\label{W}
+Let $w_1,\dots,w_S>0$ with $\sum w_s\le1$ and let $a_s,b_s:S^2\to\{-1,1\}$ be measurable and odd (it is enough that one function of each pair is odd). Put $c_n=\sum_sw_s\,c_n(a_s,b_s)$ and
+assume $c_1>0$. Let $N\ge2$ and let $t^*$, $\mu_n$ be as in Lemma~\ref{L1}. Then, with $\eta=561/1000$,
+\[ \KG(3)\ \le\ \frac{1+\Gamma}{t^*\,c_1},\qquad \Gamma=\frac1\eta\sum_{n\ \mathrm{odd},\ 3\le n\le2N-3}|\mu_n|\,|c_n| . \]
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (mixture).} Draw $s$ with probability $w_s$ and a Haar rotation $R$; Alice answers $a_s(Rx)$, Bob $b_s(Ry)$; with the remaining
+probability both toss independent fair coins. By \eqref{zonal} this is a local model with correlation $\sum_{n\ \mathrm{odd}}c_nP_n(\langle x,y\rangle)$.
+
+\emph{Step 2 (smoothing).} By Lemma~\ref{L1} (recall $\mu_1=t^*$ and $\mu_n=0$ for $n\ge2N-1$) there is a local model with correlation
+\[ t^*c_1\,\langle x,y\rangle+\sum_{n\ \mathrm{odd},\ 3\le n\le2N-3}\mu_nc_n\,P_n(\langle x,y\rangle). \]
+
+\emph{Step 3 (cleaning).} For each odd $n$ with $3\le n\le2N-3$ let $p_n=|\mu_nc_n|/\eta$, so $\Gamma=\sum p_n$. With probability $1/(1+\Gamma)$ use
+the model of Step~2; with probability $p_n/(1+\Gamma)$ use the model of Lemma~\ref{L2} with correlation $-\sgn(\mu_nc_n)\,\eta\,P_n$. The
+correlation of this mixture is exactly $\frac{t^*c_1}{1+\Gamma}\langle x,y\rangle$.
+
+\emph{Step 4.} Fact 0 with $v=t^*c_1/(1+\Gamma)$.
+\end{proof}
+
+\noindent\textbf{Why ``window''.} A mixture is built so that $c_n\approx0$ for the odd $n$ in a range $3\le n\le2m-1$. With $N=m+1$ there is
+almost nothing to clean, but $t^*\approx1-2.89/N^2$ (for large $N$) is paid in full. The theorem lets $N$ be larger: $t^*$ moves towards $1$, and the price is
+$\Gamma$, which now includes the coefficients in the window $2m+1\le n\le2N-3$. For a given mixture there is a best $N$.
+The bound can never be better than $1/c_1$: what the theorem does is make the distance to $1/c_1$ explicit and small.
+
+\section*{I.4 The mixture}
+Let $\theta$ be the polar angle and $\varphi$ the longitude on $S^2$. A \emph{side} is given by rational numbers $A_k,B_k$:
+\[ q(\varphi)=\sum_{k\in\{3,5,\dots,161\}}A_k\cos k\varphi+B_k\sin k\varphi,\qquad
+a(\theta,\varphi)=\begin{cases}+1,&\theta<\pi/2+q(\varphi),\\-1,&\text{otherwise.}\end{cases} \]
+It is a hemisphere whose equator is a wave. Because every $k$ is odd, $q(\varphi+\pi)=-q(\varphi)$, so $a$ is odd.
+A \emph{pair} is an Alice side, a Bob side and a weight. The file \texttt{model/J8b.json} of~\cite{W} has 31 pairs; the coefficients are
+multiples of $2^{-60}$ and the weights are positive rationals whose exact sum is $1$.
+
+The mixture was found by numerical optimisation. How it was found plays no role in the proof: Theorem~\ref{W} applies to any mixture, and
+a worse one simply gives a worse bound.
+
+\section*{I.5 What the computer checks}
+The theorem needs six facts about the file: (a) the sides are odd and $\pm1$-valued and the weights admissible; (b) a lower bound for $c_1$;
+(c) upper bounds for $|c_n|$, $n$ odd, $3\le n\le2N-3$; (d) a lower bound for $t^*$; (e) upper bounds for $|\mu_n|$; (f) $561/1000\le\eta_K$.
+Items (a), (d), (e), (f) are exact computations with integers and fractions (Sturm counting for (d); three-term recurrences in interval
+arithmetic for (e), or simply $|\mu_n|\le1$, see below).
+
+Items (b) and (c) are the substance: 601 coefficients $c_n$, $n=1,3,\dots,1201$. Since $a=\pm1$ switches once along each meridian, at
+$\theta=\pi/2+q(\varphi)$, the integral in $\theta$ of $a$ against a spherical harmonic is elementary. What is left is a finite combination,
+with coefficients from an exact integer recurrence, of the numbers
+\[ W_{2s,m}=\frac1{2\pi}\int_0^{2\pi}e^{2is\,q(\varphi)}e^{-im\varphi}\,d\varphi \]
+(the precise identity is Lemma~\ref{LA} of Appendix~A; \emph{every program uses it, so agreement between programs
+does not test it: a reader has to}). The integrand is an entire periodic function, and for those the trapezoid rule has a proved error:
+
+\begin{lemma}\label{L4}
+Let $\alpha>0$ and $Q\ge\sup\{|\mathrm{Im}\,q(\varphi)|:|\mathrm{Im}\,\varphi|\le\alpha\}$. For $s\ge1$, $0\le m<M$ and $\varphi_j=2\pi j/M$,
+\[ \Big|\frac1M\sum_{j<M}e^{2is\,q(\varphi_j)}e^{-im\varphi_j}-W_{2s,m}\Big|\le\frac{2\,e^{2sQ}e^{-(M-m)\alpha}}{1-e^{-M\alpha}}. \]
+\end{lemma}
+\begin{proof}
+$g=e^{2isq}$ is entire, $2\pi$-periodic, and $|g|\le e^{2sQ}$ on the strip; shifting the contour by $\mp i\alpha$ gives
+$|\hat g_k|\le e^{2sQ}e^{-|k|\alpha}$. The trapezoid sum equals $\sum_{p\in\mathbb Z}\hat g_{m+pM}$.
+\end{proof}
+\noindent Since $|\mathrm{Im}\cos(k(\varphi+iy))|\le\sinh(k|y|)$, and likewise for the sine, the number
+\[ Q=\max_{\rm sides}\sum_k(|A_k|+|B_k|)\sinh(k\alpha) \]
+is admissible. With $M=32768$ nodes and $\alpha=1/50$ the verifier bounds $Q\le0.3387$ with exact fractions and checks that $2\cdot601\,Q+1201/50-M/50$ is at most $-100$; so for all $s\le601$ and $m\le1201$ the error is at most $2.0002\,e^{-100}<2^{-142}$. The node values are enclosed with integer interval arithmetic;
+the remaining sums are in binary64 with an a-priori bound on every rounding error. Each $c_n$ gets an interval of radius below $1.4\cdot10^{-13}$.
+
+\begin{center}\small
+\begin{tabular}{@{}clllc@{}}\toprule
+$N-1$ & $c_1\ge$ & $t^*\ge$ & $\Gamma\le$ & bound (exact fraction, rounded up)\\\midrule
+501 & 0.69198302540793 & 0.99998854845569 & $3.2885\cdot10^{-7}$ & $\KG(3)\le1.4451391779942581$\\
+551 & 0.69198302540793 & 0.99999052734341 & $5.5457\cdot10^{-7}$ & $\KG(3)\le1.4451366444018709$\\
+601 & 0.69198302540793 & 0.99999203432866 & $8.3354\cdot10^{-7}$ & $\mathbf{\KG(3)\le1.4451348697207545}$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent With $|\mu_n|\le1$ in place of the computed multipliers the last row becomes $1.4451458146068430$.
+The last column is evaluated from the full enclosures, not from the rounded entries shown: recomputing the last row from its three
+rounded entries gives the slightly larger $1.4451348698$.
+
+\smallskip\noindent\textbf{Independent checks.} Three programs, written by three different AI agents (the second and third
+saw neither the first program nor its numbers; the first was written after reading a description of the second's method), enclosed the same 601
+coefficients; all pairs of intervals intersect, and the three sets of intervals give the same bound to eight significant digits
+($1.4451348697208$, $1.4451348750108$, $1.4451348697459$). A fourth program redid all 601 coefficients in
+128-bit ball arithmetic, with no hand-derived rounding bound; its intervals lie inside the first program's. A fifth enclosed $c_1$ and $c_3$ with a rigorous adaptive quadrature instead
+of the trapezoid rule. The verifier needs about 25 minutes on one core (Python standard library and numpy).
+
+\section*{I.6 Context and limits}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+$\KG(3)\le$ & source & status\\\midrule
+$1.4546$ & Designolle et al.~\cite{D} (2023) & peer reviewed\\
+$1.450259749626$ & Lemmata repository~\cite{Lem} & computer-checked there\\
+$1.445827$ & public repository~\cite{V} (3 Dec 2026) & not reviewed\\
+$1.445316261519$ & public repository~\cite{B} (28 Nov 2026) & not reviewed\\
+$\mathbf{1.4451349}$ & Theorem~\ref{U} and~\cite{W} & Section I.5; not refereed\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent The best lower bound we know of is $\KG(3)>1.44063580$~\cite{Lem}, so the open interval has length $0.0045$.
+
+\begin{corollary}\label{CW}
+By~\cite{AGT}, the Werner state $p\,|\psi^-\rangle\langle\psi^-|+(1-p)\,I/4$ has a local hidden-variable model for all projective
+measurements whenever $p\le0.6919769$.
+\end{corollary}
+
+\noindent\textbf{What limits the bound.} $1/c_1=1.4451222$; smoothing and cleaning together cost $1.3\cdot10^{-5}$. A better bound by this
+method needs a better mixture, not a better theorem.
+
+\section*{I.7 Dimension four}
+Fact~0, Lemmas~\ref{L1} and~\ref{L2} and Theorem~\ref{W} hold on $S^3$ with the same proofs, with the measure $\frac2\pi\sqrt{1-t^2}\,dt$ in
+place of $dt/2$ and the zonal polynomials $U_n(t)/(n+1)$ in place of $P_n$ ($U_n$ the Chebyshev polynomials of the second kind); the
+largest zero of $U_N$ is $t^*=\cos(\pi/(N+1))$.
+
+\emph{The mixture.} Write $x=(\sin\chi\,\omega,\cos\chi)$ with $0\le\chi\le\pi$ and $\omega\in S^2$; the uniform probability on $S^3$ is
+$\frac2\pi\sin^2\chi\,d\chi$ times the uniform probability on $S^2$. A side is given by a real spherical polynomial $q$ on $S^2$ with
+components of degrees $3,5,7,9$ only: $a(x)=+1$ if $\chi<\pi/2+q(\omega)$ and $-1$ otherwise. It is a hemisphere of $S^3$ whose equatorial
+2-sphere is deformed by $q$; the degrees are odd, so $q(-\omega)=-q(\omega)$ and $a$ is odd. The file \texttt{d4/model/G2.json} of~\cite{W}
+has 8 pairs (16 sides) and 797 non-zero coefficients, all multiples of $2^{-60}$, with positive rational weights of exact sum $1$; an additional
+check on a 512-point grid, with a bound on the Hessian between the nodes, gives $\sup|q|<0.480949$ on every side, so each boundary stays away from the poles.
+
+\emph{The coefficients.} As on $S^2$, the integral along each meridian is elementary. For the orthonormal harmonics
+$R_{nl}(\chi)Y_{lm}(\omega)$ of odd degree $n$ on $S^3$ and $g=\frac2\pi\sin^2\chi\,R_{nl}$, a trigonometric polynomial with Fourier
+coefficients $\hat g_r$,
+\[ \int_0^\pi a\,g\,d\chi\;=\;4\,\mathrm{Re}\sum_{r=1,3,\dots,n+2}\hat g_r\,\frac{(-1)^{(r-1)/2}}{r}\,e^{ir\,q(\omega)}\;=:\;H_{nl}(q(\omega)), \]
+and $c_n(a,b)$ is the sum over $l$ and $m$ of the products of $\int_{S^2}H_{nl}(q_a)\overline{Y_{lm}}$ and the conjugate of
+$\int_{S^2}H_{nl}(q_b)\overline{Y_{lm}}$. The integrals over $S^2$ are computed with a positive cubature that is exact on spherical polynomials;
+the error of replacing the entire function $e^{irq}$ by a polynomial is bounded by Cauchy's estimate for Chebyshev coefficients. Statements,
+proofs and the arithmetic are in \texttt{d4/PROOF-d4.md} of~\cite{W}.
+
+\emph{Result.} With all 281 odd degrees up to 561, $N=282$ and $\eta=561/1000$: $c_1=0.6582788\ldots$, $t^*=\cos(\pi/283)>0.999938384153$,
+$\Gamma<0.000039219182$, and the exact rational quotient, rounded up, is $\KG(4)\le1.519266257190$. On the same coefficient intervals the
+choices $N-1=161,201,241$ give $1.519433311192$, $1.519342517185$ and $1.519294476909$. Three programs by different authors enclosed the same
+281 coefficients, and all pairs of intervals intersect. The reference run of the verifier took 1~h~36~min on one thread of the reference machine.
+
+
+\bigskip
+\begin{center}{\large\bfseries Part II. Lower bounds: hemisphere optimality for the cubic kernel}\end{center}
+
+\section*{II.1 Setting}
+$S^{d-1}$ carries the uniform probability measure. Write $t=x_d$ and $w(t)=(1-t^2)^{(d-3)/2}$; the measure is
+$(\rho/2)\,w(t)\,dt\,d\omega$ with $\omega\in S^{d-2}$ and
+\[ \rho=\frac{2\,\Gamma(d/2)}{\sqrt\pi\,\Gamma((d-1)/2)} . \]
+For $a,b:S^{d-1}\to[-1,1]$ write $a_n$ for the projection of $a$ on the harmonics of degree $n$ and
+\[ B_\mu[a,b]=\langle a_1,b_1\rangle-\mu\,\langle a_3,b_3\rangle,\qquad \mu>0. \]
+With the unit vectors $x\mapsto x$ on both sides the vector value of the kernel is $\sum_k\|(x_k)_1\|^2=1$ for every $\mu$, so
+\[ \KG(d)\ \ge\ \frac{1}{\sup_{a,b}B_\mu[a,b]} \]
+(the passage from the kernel to finite matrices is the usual discretisation: step functions are admissible sign functions, and
+the vector value is continuous in the mesh).
+
+Let $h=\sgn(t)$, $\psi=\sqrt d\,t$ (unit linear harmonic), $r_0=\langle h,\psi\rangle=\sqrt d\,\rho/(d-1)$, and let $h_3$ be the
+degree-3 part of $h$. With
+\begin{align*}
+B&=\frac{d(d+4)}{2(d-1)(d+1)}, & C&=\frac{d(d+2)(d+4)}{6(d-1)(d+1)}, & K&=\frac{d(d+4)}{6(d-1)(d+1)^2},\\
+\gamma&=\frac{d(d+2)(d+4)}{(d-1)(d+1)(d+3)}, & D&=\frac{d}{d-1},
+\end{align*}
+one has $-h_3=\rho\,t\,(Ct^2-B)$, $\|h_3\|^2=\rho^2K$ and the hemisphere value
+\[ H_d(\mu)=B_\mu[h,h]=\rho^2\Big[\frac{d}{(d-1)^2}-\mu K\Big]. \]
+The second variation at the hemisphere vanishes first at
+\[ \mu_*(d)=\frac{D}{B+\gamma}=\frac{2(d+1)(d+3)}{(d+4)(3d+7)} \]
+(that is $3/7$, $35/76$, $16/33$, $63/125$, $40/77$, $33/62$ for $d=3,\dots,8$),
+which is the threshold $c_*(d)$ of~\cite{BV} in our normalisation; above it the hemisphere is not even a local maximum.
+
+\section*{II.2 Link 1: reduction to an explicit function}
+For $r\ge0$ and $q$ a harmonic of degree 3 put $P_r=r\psi-\mu h_3$ and
+\[ F(r,q)=2\int\max\big(|P_r|,\ \mu|q|\big)\,d\sigma-r^2-\mu\|q\|^2+\mu\|h_3\|^2 . \]
+\begin{lemma}[reduction]\label{R} For every pair $a,b$ with values in $[-1,1]$ there are a rotation of the sphere, $r\ge0$ and $q$ with
+$B_\mu[a,b]\le F(r,q)$. Hence $\sup_{a,b}B_\mu\le\sup_{r,q}F$. Moreover $F(r_0,0)=H_d(\mu)$ whenever $D-\mu B\ge0$.
+\end{lemma}
+\begin{proof} Put $u=(a+b)/2$, $v=(a-b)/2$, so $|u|+|v|=\max(|a|,|b|)\le1$ and
+$B_\mu=\|u_1\|^2-\|v_1\|^2-\mu\|u_3\|^2+\mu\|v_3\|^2$. Rotate so that $u_1$ is a non-negative multiple of $\psi$ and let
+$r=\langle u,\psi\rangle$, $q=v_3$. Then $\|u_1\|^2=2r\langle u,\psi\rangle-r^2$, $\mu\|v_3\|^2=2\mu\langle v,q\rangle-\mu\|q\|^2$,
+$-\|v_1\|^2\le0$ and $-\mu\|u_3\|^2\le\mu\|h_3\|^2-2\mu\langle u,h_3\rangle$. Finally
+$2\langle u,P_r\rangle+2\mu\langle v,q\rangle\le2\int\max(|P_r|,\mu|q|)$ because $|u|+|v|\le1$. In fact
+\[ F(r,q)-B_\mu[a,b]=\mu\|u_3-h_3\|^2+\|v_1\|^2+2\Delta,\qquad \Delta=\int\max(|P_r|,\mu|q|)-\langle u,P_r\rangle-\langle v,\mu q\rangle\ \ge0. \]
+For the last claim, $P_{r_0}\,\sgn(t)\ge0$ when $D-\mu B\ge0$ and the substitution is direct. \end{proof}
+\noindent The opening moves (half-sum and half-difference; rotating the degree-1 part of the half-sum onto one coordinate) also appear,
+in Gauss space, in Saha et al.~\cite{Saha} and in Heilman, Jones and Malavolta~\cite{HJM}. What is specific here is the
+linearisation of the concave part at the hemisphere, which leaves only $(r,q)$.
+
+\section*{II.3 Link 2: the inequality}
+\begin{theorem}\label{T} For all $r\ge0$ and all harmonics $q$ of degree 3 on $S^{d-1}$,
+\[ F(r,q)\le H_d(\mu),\quad\text{with equality at }(r_0,0), \]
+for $d=3$, $0<\mu\le3/7$; $d=4$, $0<\mu\le35/76$; $d=5$, $0<\mu\le16/33$.
+The range is optimal: for $\mu>\mu_*(d)$ a perturbation $q=\epsilon\,g_3(t)Y_3(\omega)$ gives $F>H_d$.
+\end{theorem}
+\noindent\emph{Outline of the proof} (the complete proof is Appendix~B). For $d\ge6$ the argument returns to the original strategies: $\mu\le1/2$ is Section~II.4 (Appendix~C) and the thresholds for $d=6,\dots,12$ are Section~II.5 (Appendix~D).
+
+\emph{(i) Only the endpoint.} For fixed $(r,q)$, $F-H_d$ is convex in $\mu$ (the integrand is a maximum of four affine functions),
+and equals $-(r-r_0)^2$ at $\mu=0$. So it suffices to treat the largest $\mu$.
+
+\emph{(ii) Small $r$.} For $r\le r_c=\mu\rho B/\sqrt d$ the pointwise bound $2\max(|P|,\mu|q|)-\mu q^2\le\max(2|P|,\mu)$ reduces
+the claim to a one-dimensional integral in $t$ for each $r$, checked by upper sums.
+
+\emph{(iii) Dual form.} For $r\ge r_c$, $|P_r|=\sgn(t)P_r$. Writing $\max(|P|,\mu|q|)-|P|=\sup_{|f|\le1}(\mu fq-|f||P|)$ and completing
+squares in $q$ and in $r$, the claim follows from: for every real $f$ with $|f|\le1$,
+\begin{equation}\label{dual}
+\mu\,N(f)^2+d\,J^2\ \le\ 2(D-\mu B)\,J+2\mu C\,J_3,
+\end{equation}
+where $N(f)=\|\Pi_3f\|/\rho$, $m(t)=\int(|f(t,\omega)|+|f(-t,\omega)|)\,d\omega/2$ and $J_k=\int_0^1t^kw\,m\,dt$, $J=J_1$.
+
+\emph{(iv) An angular bound that keeps orthogonality.} The harmonics of degree 3 are spanned by $g_j(t)Y_j(\omega)$, $j=0,1,2,3$, with
+radial factors proportional to $(d+2)t^3-3t$, $u((d+2)t^2-1)$, $tu^2$, $u^3$ ($u=\sqrt{1-t^2}$) and $Y_j$ of angular degree $j$.
+For $|a|,|b|<1$ take the $\mathbb{R}^4$-valued function $V=(g_3,\ (g_1-ag_3)/\sqrt{1-a^2},\ g_0,\ (g_2-bg_0)/\sqrt{1-b^2})$; each $g_j$
+is the projection of $V$ on a fixed unit vector. Bessel's inequality in the four angular degrees gives
+$N(f)^2\le\int\|\int V f\,w\,dt/2\|^2d\omega$, and ordering $|s|\le|t|$ with $|f(s,\omega)|\le1$,
+\[ N(f)^2\le2\int_0^1t\,w\,m\,k_{a,b}(t)\,dt,\qquad k_{a,b}(t)=\int_0^1w(t\tau)\max\{|E(t,t\tau)|,|O(t,t\tau)|\}\,d\tau, \]
+$E,O$ being the inner products in the even and odd planes of $V$. With $a=-n_3/n_1$ one has $k(0)=\gamma$, which matches the
+second variation exactly; this is what allows reaching the threshold.
+
+\emph{(v) Three ranges of the mass $J$.} With $Z(t)=D-\mu B+\mu Ct^2-\mu k_{a,b}(t)$ it suffices that $\int t\,w\,m\,Z\ge dJ^2/2$.
+Small $J$: by hand, using $Z(t)\ge(d/2)t^2$ near the equator (at $\mu_*$, $D-\mu B=\mu\gamma$) and $J_3\ge J^2$.
+Large $J$: by hand from $N(f)^2\le J_0/\rho$. Intermediate $J$: the minimum of $\int twmZ$ at given mass is obtained by filling cells of
+$t$ in increasing order of a certified lower bound of $Z$; the result is piecewise linear in $J$, and after subtracting $dJ^2/2$ it
+is concave on each piece, so finitely many exact comparisons suffice ($4096\times1024$ cells, directed dyadic intervals, exact
+fractions). 
+
+Smallest certified margins at intermediate mass, in the units of $\int t\,w\,m\,Z-dJ^2/2$ (half the units of \eqref{dual}): above $5.03\cdot10^{-6}$ ($d=3$), $1.71\cdot10^{-6}$ ($d=4$), $1.76\cdot10^{-5}$ ($d=5$). At the hemisphere there is equality.
+
+
+
+\section*{II.4 All dimensions $d\ge6$ at $\mu\le1/2$ (Theorem~\ref{B})}
+For $d\ge6$ we return to the original strategies: the proof bounds the game itself at every radius, not the auxiliary functional $F$ for
+free $(r,q)$ (complete proof: Appendix~C). Keep the notation of Section II.3(iv). Call $\kappa\ge0$ on $(0,1]$ \emph{admissible} if
+$N(f)^2\le2\int_0^1t\,w\,m\,\kappa\,dt$ for every real $f$ with $|f|\le1$.
+\begin{lemma}[admissible profiles]\label{adm} (a) $k_{a,b}$ is admissible for every fixed $|a|,|b|<1$. (b) $1/(2\rho t)$ is admissible.
+(c) Convex combinations of admissible profiles are admissible. (d) For $0<\tau<1$ and $\epsilon>0$ the profile equal to
+$(1+\epsilon)k_{a,b}(t)$ for $t<\tau$ and to $(1+1/\epsilon)/(2\rho t)$ for $t\ge\tau$ is admissible.\end{lemma}
+\begin{lemma}[bound for each radius]\label{porr} Let $\kappa$ be admissible, $r\ge0$, $v=r/r_c$ with $r_c=\mu\rho B/\sqrt d$,
+$L(t)=Ct^2+B(v-1)$ and $[z]_+=\max(z,0)$. Then for every cubic harmonic $q$
+\[ \frac{d}{\rho^2}\big(F(r,q)-H_d(\mu)\big)\ \le\ -(D-\mu Bv)^2+4\mu d\int_0^1 w\,t\,[-L]_+\,dt+2\mu d\int_0^1 w\,t\,\big[\kappa-|L|\big]_+\,dt . \]
+\end{lemma}
+\noindent(Proof: $\max(|P|,\mu|q|)=|P|+\sup_{|f|\le1}(\mu fq-|f||P|)$, complete the square in $q$, use admissibility and $0\le m\le1$.)
+With $h=1/d$, $x=\sqrt d\,t$ the displayed rational coefficients admit endpoint or interval bounds in $h$ and the weight $(1-hx^2)^{(1/h-3)/2}$ is dominated
+uniformly on blocks of $h$. At $\mu=1/2$ the inequality is verified on contiguous blocks covering $h\in[0,1/16]$ (all $d\ge16$ at
+once) and for $d=6,\dots,15$ one by one; small radii are handled by Parseval's identity for the actual pair, $\|(a+b)/2\|^2+\|(a-b)/2\|^2\le1$. The false statements ``$d=6$, $\mu=13/25$'' and
+``$d=5$, $\mu=1/2$'' are rejected by the same programs, and exact witnesses show that $\mu=1/2$ fails for $d=3,4,5$.
+
+\section*{II.5 The thresholds for $d=6,\dots,12$ (Theorem~\ref{A})}
+The reduction of Lemma~\ref{R} linearises $-\mu\|u_3\|^2$ at the fixed point $h_3$, and at the threshold this costs a positive
+fourth-order term (Section II.6). It is removed by letting the point of tangency move with the radius.
+\begin{lemma}[moving tangent]\label{Rp} For every real $\zeta$, every $\mu\ge0$ and every pair rotated so that $u_1=r\psi$, with $q=v_3$,
+\[ B_\mu[a,b]\ \le\ 2\int\max\big(|P_{r,\zeta}|,\mu|q|\big)-r^2-\mu\|q\|^2+\mu\zeta^2\rho^2K,\qquad P_{r,\zeta}(t)=t\,[\,r\sqrt d-\mu\zeta\rho B+\mu\zeta\rho C\,t^2\,]. \]
+\end{lemma}
+\begin{proof} $\|u_1\|^2=2r\langle u,\psi\rangle-r^2$; $-\mu\|u_3\|^2\le-2\mu\zeta\langle u,h_3\rangle+\mu\zeta^2\|h_3\|^2$ because
+$\|u_3-\zeta h_3\|^2\ge0$; $\mu\|v_3\|^2=2\mu\langle v,q\rangle-\mu\|q\|^2$; $-\|v_1\|^2\le0$; and $|u|+|v|\le1$.\end{proof}
+\noindent$\zeta=1$ is Lemma~\ref{R}. Since the bound holds for every $\zeta$, $\zeta$ may be chosen separately for each radius. The
+lemma came out of the fourth-order computation of Section II.6, which shows that the obstruction is the fixed point of tangency.
+
+Three further ingredients enter. \emph{(i) Mass budget.} For the actual disagreement $v=(a-b)/2$, $|u|+|v|\le1$ gives
+$\int|v||\psi|\le r_0-r$; the supremum over $f$ may therefore be restricted to $\int_0^1t\,w\,m_f\le(D-\mu Bv)/d$, provided the
+physical $v$ is kept until its projection is bounded (the restriction is false if imposed on an auxiliary $q$).
+\emph{(ii) Far latitudes.} For $f$ supported in $|t|\ge\tau$, $\|\Pi_3f\|^2\le\dim(\mathcal H_3)\,(\int|f|)^2$, which is quadratic in
+the mass and, under the budget, beats the linear profile; the cross term with the near part is paid explicitly.
+\emph{(iii) Sharper profiles.} The discarded $-\|v_1\|^2$ is used through $\mu X^2-Y^2\le\mu(X-tY)^2/(1-\mu t^2)$; the angular
+orders 0 and 1 are split into a multiple of the orders 2 and 3 plus residuals paid by the budget; and a lemma on great circles gives
+$\|(\Pi_1+\Pi_3)f\|^2\le80/(9\pi^2)$ and improves Bessel's profile by the factor $193/200$.
+
+With these, at $\mu=\mu_*(d)$: in a strip $1-r/r_0\le s_0$ next to the hemisphere the price is dominated pointwise by the height and
+the excess is at most a negative multiple of $m^2$, $m=D(1-r/r_0)$ (in $d=6$: $-\tfrac{64}{125}m^2$ in the normalisation
+$\beta^2=d/\rho^2$; in general the coefficient is $-8(d+2)/((d-1)(3d+7))$); the remaining radii are covered by finitely many cells
+(between 10 and 24 for $d=6,\dots,12$), each verified in interval arithmetic. For $\mu>\mu_*(d)$ the pairs of Theorem~\ref{C} with
+small $\epsilon$ beat the hemisphere, so the range is optimal (Appendix~D gives the complete proofs, including every $\mu>\mu_*(d)$).
+
+\section*{II.6 Fourth order at the threshold (Theorem~\ref{C})}
+Writing $\langle a_n,b_n\rangle=\sum_j\langle\Phi_{nj}\circ T_a,\Pi_j\,\Phi_{nj}\circ T_b\rangle_{S^{d-2}}$ for $a=\sgn(t-T_a)$,
+$b=\sgn(t-T_b)$ ($\Phi_{nj}$ the coefficient of $\sgn(t-T)$ on the radial factor of angular order $j$), the channels with $n-j$ odd
+are even in $T$ and those with $n-j$ even are odd in $T$; Taylor expansion to fourth order gives the formula, and there is no
+linear coupling to second-order corrections of the heights. For a general weight,
+$E_2=-\rho^2[D-\mu(B+\gamma)]$ and
+$E_4/\rho^2=\tfrac d4-\tfrac{3\mu d(d+4)}{8(d-1)}+\kappa\big[\tfrac{d(d-3)}{4(d-1)}-\tfrac{5\mu d(d+4)}{24(d+1)}-\tfrac{\mu d^2(d+2)(d+4)}{3(d-1)(d+1)(d+3)}\big]-p_2\,\tfrac{\mu d(d+2)(d+4)}{4(d^2-1)}$.
+Just above the threshold the best such pair gains $E_2^2/(4|E_4|)$ to leading order and the winning harmonic minimises
+$(d+6)\kappa/3+(d+3)p_2/2$ (in $d=4$: $Y\propto\omega_1\omega_2\omega_3$).
+For the functional $F$ of Lemma~\ref{R} the corresponding coefficient (in the height amplitude $\epsilon$) is $\rho^2[\tfrac d4-\kappa\,\tfrac{d(d+2)(d+6)}{3(d-1)(3d+7)}]$,
+non-positive only if $\kappa\ge\kappa_{\rm nec}(d)=\tfrac{3(d-1)(3d+7)}{4(d+2)(d+6)}$, which exceeds 1 from $d=7$ on: this is where our
+argument with the fixed tangent and flat bands stops ($d=6$); it does not show that the fixed tangent fails for genuine harmonics. (Cubic harmonics do satisfy it: by the fourth-moment formula in the third Wiener chaos,
+$\kappa\ge(3+36/N)\,\tfrac{N(N+2)(N+4)}{(N+6)(N+8)(N+10)}>\kappa_{\rm nec}(N+1)$, $N=d-1$.)
+
+\section*{7. What was checked}
+\begin{itemize}\itemsep1pt
+\item Theorem~\ref{U}: Sections I.5 and I.7 (for $d=3$, three independent enclosures of all coefficients, a fourth in ball arithmetic, a fifth for two
+coefficients by another quadrature); the verifier and all data are public~\cite{W}.
+\item Theorem~\ref{A}, $d=3,4,5$: proof by one AI system with an integer-interval verifier; second verifier written by another from the
+text, with different arithmetic.
+\item Theorem~\ref{A}, $d=6,\dots,12$: proof and interval certificates by one AI system; the lemmas of Section II.5 re-proved and all
+certificates (98 cells, 7 strips) re-verified by a second system with its own code (symbolic algebra, exact rationals and
+100-bit ball arithmetic); for $d=6$ a third system produced an independent cover of all radii.
+\item Theorem~\ref{B}: proof and certificates by one AI system; all pieces re-done by a second with its own program and its own
+derivation of the lemmas. The two false statements of Section~II.4 (``$d=6$, $\mu=13/25$'' and ``$d=5$, $\mu=1/2$'') are rejected by
+the same programs.
+\item Theorem~\ref{C}: derived by hand by one AI system and checked numerically for $d=3,\dots,20$; re-derived independently as a
+rational identity in $d$ by a second, with an exact control in $d=4$ that detects a perturbed coefficient.
+\item The reduction (Lemma~\ref{R}) and the passage from the kernel to $\KG(d)$ are proved in Sections II.1--II.2.
+\item $\KG(4)\ge10000/6659$ (Appendix~E): proof and a first implementation by one AI system; a second implementation by another, with a
+different quadrature, which reuses the idea and the multipliers of the first. As a control of the method, the tighter target $0.6650$ is out of its reach:
+an explicit point of the auxiliary functional of Appendix~E exceeds it. This is a statement about that functional, not about the game.
+The accepted boxes ($8851$, in seven trees with $17695$ nodes) are in the supplement. The author of the second implementation recomputed the bound of
+every box in rational arithmetic. A system of another family then checked, from the file and the text
+alone: that the boxes cover each starting box exactly (integer arithmetic); that the stated splitting rule reproduces the seven trees;
+the $14$ boxes closed by the tangent bound, in exact rationals; and the other $8837$ boxes in floating point.
+\item Appendices B to E were written for this paper by one AI system, the author of the proofs of Appendices B to~D and of the second
+implementation of Appendix~E (the proof of Appendix~E is due to another system). They were then read by two AI systems of two model
+families other than that of the writer, each working from the text alone and without our programs; each rebuilt, with its own interval
+code, cells of the certificates of Appendices C, D and~E. Neither found an error that affects a statement. They found three errors of
+wording and asked for more detail at nine steps of Appendices B, D and~E. The errors are corrected and the nine steps are written out
+in this version. The statements and the bounds of the theorems did not change; the leaf counts of Appendix~E and the exact value of its
+largest leaf bound were added. The rewritten passages were then read again by their writer and by a system of yet another model
+family, the one that checked the boxes of Appendix~E (previous item).
+\item None of the readers is an external mathematician. All verifiers are programs written by AI systems of the same lab.
+\end{itemize}
+
+\section*{8. Relation to the literature (searched on 2--7 December 2026)}
+\noindent\emph{Part I.} The embedding of Lemma~\ref{L2} is Krivine's~\cite{Kr} and the identity used there is Grothendieck's; the price of
+cancelling a coefficient, the sum of the moduli, goes back to the norm formula of~\cite{Kr}. The kernel of Lemma~\ref{L1} is
+classical~\cite{S}. For the infinite-order constant, bounds of the form $1/(c_1-\sum_{n\ge3}|c_n|)$ for an explicit mixture of rounding
+functions are used in~\cite{HJM}. For finite order we know of two public repositories, not reviewed, with steps of the same family:
+\cite{B} (26--28 November 2026: smoothing with the non-negative kernel, which we adopted on 30~November; cancellation by a linear
+system) and~\cite{V} (3~December 2026: cancellation with Krivine's construction on the vectors of the addition theorem). We did not find
+the cleaning step in the peer-reviewed papers on local models and on $\KG(d)$ that we searched, among them~\cite{AGT,D,DVP}. The mixtures,
+Theorem~\ref{W} in this form and the verifier are ours. Our construction dates from 14--17~November 2026 (mixtures of hemispheres with a
+wavy equator, a smoothing filter and correction columns; its bounds were verified internally and not published at the time).
+
+\smallskip\noindent\emph{Part II.}
+\begin{itemize}\itemsep1pt
+\item We found no proof or refutation of Conjecture~1 of~\cite{BV} in any dimension.
+\item Each $\KG(d)$ is a separate constant and the statements here are for finite $d$. As $d\to\infty$ the value of
+Theorem~\ref{B} tends to $6\pi/11$, which agrees with the bound proved directly in infinite dimension by Saha et
+al.~\cite{Saha}; the full conjecture of~\cite{BV} would give $9\pi/16>1.767$ in the limit. The best proved lower bound for the
+infinite-dimensional constant known to us is $1.773$~\cite{HJM}, obtained with games of much higher degree.
+\item Lemma~\ref{Rp} and the mass budget of Section II.5 were obtained here independently. After the work was complete we compared
+with the Gaussian arguments. In~\cite{Saha}, at the single weight $1/2$, Lemma 9.1 with Corollary 9.2 is the corresponding
+statement for the half-sum in primal form (same extremal sign pattern), and the mass budget is obtained in the proof of their Theorem 9.4; the two parts are
+then bounded separately. The interval certificates of~\cite{HJM} play a similar role numerically. We found in neither paper:
+finite $d$, weights up to the exact threshold, the pointwise junction $\max(|P|,\mu|q|)$, the bound for far latitudes, or the
+fourth-order law. The companion paper~\cite{Comp} states that the threshold case in Gauss space, worth $9\pi/16$, remains open.
+\item For $d=3$ the cubic kernel gives $64/45$, below the best proved bound~\cite{Lem}.
+\end{itemize}
+
+\section*{9. Open}
+For $d\ge13$, attaining the local threshold $\mu_*(d)$ in general remains open; here we report only the uniform half-weight bound of
+Theorem~\ref{B}. For $d=3$ the two sides differ by $0.0045$.
+
+\section*{Appendix A. The coefficients of a side on $S^2$ (used in Section I.5)}
+Every program of Section I.5 uses the identity below, so their agreement does not test it; this appendix is what a reader has to check.
+Fix $m\ge0$, write $w=e^{it}$, and define Laurent polynomials in $w$ with integer coefficients by
+\[ V_m=(w-w^{-1})^m,\quad V_{m-1}=0,\quad V_{n+1}=(2n+1)(w+w^{-1})\,V_n-4(n+m)(n-m)\,V_{n-1}\quad(n\ge m), \]
+and $\rho_{nm}=(2n+1)\,((2m-1)!!)^2/\big(4^n(n+m)!\,(n-m)!\big)$. Write $V_n=\sum_kV_n[k]\,w^k$; $k$ has the parity of $n$, $|k|\le n$, and
+$V_n[-k]=(-1)^mV_n[k]$ (true for $V_m$, preserved by the recurrence).
+\begin{lemma}\label{LA}
+{\rm(i)} For $0\le m\le n$, $Y_{nm}(\theta,\varphi)=\sqrt{\rho_{nm}}\,V_n(e^{i\theta})\,e^{im\varphi}$ is a spherical harmonic of degree $n$ with
+$\int|Y_{nm}|^2d\sigma=1$. The functions $Y_{n0}$, and $Y_{nm}$ and their complex conjugates for $1\le m\le n$, form an orthonormal basis of the
+harmonics of degree $n$.\\
+{\rm(ii)} Let $a$ be a side (Section I.4), $l$ odd, $0\le m\le l$, $V=V_l$, and put
+$\alpha_{lm}=\int a\,\sqrt{\rho_{lm}}\,V(e^{i\theta})\,e^{-im\varphi}\,d\sigma$. Then
+\[ \alpha_{lm}=\sum_{s=1}^{(l+1)/2}\kappa_s\,W_{2s,m}\;-\;[m=0]\sum_s(-1)^s\kappa_s\;+\;[m\ \mathrm{odd}]\;i\,d_1\,\hat q_m , \]
+with $\kappa_s=(-1)^s\sqrt{\rho_{lm}}\,(V[2s+1]-V[2s-1])/(2s)$, $d_1=\sqrt{\rho_{lm}}\,V[1]$, $W_{2s,m}$ as in Section I.5, and
+$\hat q_m=(A_m-iB_m)/2$ (zero if $m$ is not a frequency of $q$).\\
+{\rm(iii)} For a pair $(a,b)$ with coefficients $\alpha_{lm}$, $\beta_{lm}$:\quad
+$c_l(a,b)=\alpha_{l0}\overline{\beta_{l0}}+2\sum_{m=1}^l\mathrm{Re}\big(\alpha_{lm}\overline{\beta_{lm}}\big)$.
+\end{lemma}
+\begin{proof}
+(i) With $x=\cos\theta=(w+w^{-1})/2$, the associated Legendre functions satisfy
+$(n-m+1)P^m_{n+1}=(2n+1)xP^m_n-(n+m)P^m_{n-1}$ and $P^m_m=(-1)^m(2m-1)!!\,\sin^m\theta$, while $V_m=(2i\sin\theta)^m$. Hence
+$V_n=\lambda_nP^m_n(\cos\theta)$ with $\lambda_n=(-2i)^m2^{n-m}(n-m)!/(2m-1)!!$: indeed $\lambda_{n+1}/\lambda_n=2(n-m+1)$ and
+$\lambda_{n+1}/\lambda_{n-1}=4(n-m+1)(n-m)$ turn the Legendre recurrence into the one for $V$. Since
+$\int|P^m_n(\cos\theta)|^2d\sigma=(n+m)!/((2n+1)(n-m)!)$, we get $\int|V_ne^{im\varphi}|^2d\sigma=1/\rho_{nm}$. The basis statement is the
+usual one for $P^m_n(\cos\theta)e^{\pm im\varphi}$.
+
+(ii) For fixed $\varphi$ put $t_0=\pi/2+q(\varphi)$ and $G(t)=\int_0^tV(e^{i\tau})\sin\tau\,d\tau$; then
+$\int_0^\pi a\,V\sin\theta\,d\theta=2G(t_0)-G(\pi)$. With $\sin\tau=(w-w^{-1})/(2i)$,
+$V\sin\tau=\frac1{2i}\sum_r(V[r-1]-V[r+1])\,w^r$, where $r$ is even because $l$ is odd. Integrating term by term,
+\[ G(t)=\sum_{r\ne0}g_r\,(e^{irt}-1)+g_0\,t,\quad g_r=\frac{V[r+1]-V[r-1]}{2r},\quad g_0=\frac{V[-1]-V[1]}{2i}. \]
+From $V[-k]=(-1)^mV[k]$: $g_{-r}=(-1)^mg_r$; $g_0=0$ for even $m$ and $g_0=iV[1]$ for odd $m$; and $G(\pi)=g_0\pi$. Averaging over $\varphi$,
+\[ \alpha_{lm}=\sqrt{\rho_{lm}}\,\big(\mathrm{mean}_\varphi[G(t_0(\varphi))\,e^{-im\varphi}]-[m=0]\,g_0\pi/2\big), \]
+and the last term vanishes because $g_0=0$ when $m=0$. Now $e^{2ist_0}=(-1)^se^{2isq}$, so
+\[ \mathrm{mean}_\varphi[G(t_0)e^{-im\varphi}]=\sum_{s\ne0}g_{2s}\big((-1)^sW_{2s,m}-[m=0]\big)+g_0\big([m=0]\,\pi/2+\hat q_m\big). \]
+The substitution $\varphi\to\varphi+\pi$ and $q(\varphi+\pi)=-q(\varphi)$ give $W_{-2s,m}=(-1)^mW_{2s,m}$. Together with
+$g_{-2s}=(-1)^mg_{2s}$, the terms $s$ and $-s$ are equal, so the sum over $s\ne0$ is twice the sum over $s\ge1$. This is the formula, with
+$\kappa_s=2(-1)^s\sqrt{\rho_{lm}}\,g_{2s}$ and $i\,d_1=\sqrt{\rho_{lm}}\,g_0$ for odd $m$. The sum stops at $s=(l+1)/2$ because $V[k]=0$ for $|k|>l$.
+
+(iii) Since $\overline{V(w)}=V(1/w)=(-1)^mV(w)$ on $|w|=1$, $\int a\,\overline{Y_{lm}}\,d\sigma=(-1)^m\alpha_{lm}$, and
+$\int a\,Y_{lm}\,d\sigma$ is its complex conjugate because $a$ is real. Summing $\hat a\,\overline{\hat b}$ over the basis of (i), the signs
+$(-1)^m$ cancel.
+\end{proof}
+
+\begingroup\sloppy
+
+\section*{Appendix B. The first three thresholds}
+\noindent\textbf{Theorem (computer-assisted).}
+Use the constants $D,B,C,K,\rho,\gamma$ and the functional $F$ of Sections II.1--2. In dimensions $3,4,5$ respectively, $F(r,q)\le H_d(\mu)$ for every $r\ge0$, every real degree-three harmonic $q$, and $0\le\mu\le 3/7,35/76,16/33$ respectively. Equality holds at $(r_0,0)$. Consequently the hemisphere maximises $|B_\mu|$ among measurable $[-1,1]$-valued strategies. The small opposite displacements in Appendix D prove necessity. All integrals on angular spheres use probability measure.
+
+\noindent\textbf{Reduction (by hand).}
+For fixed $r,q$, $F-H_d$ is convex in $\mu$ and equals $-(r-r_0)^2$ at zero. Treat the right endpoint. Put $r_c=\mu\rho B/\sqrt d$. For $r\le r_c$ use
+$2\max(|P_r|,\mu|q|)-\mu q^2\le\max(2|P_r|,\mu)$ (complete the scalar square on the second branch). For $v=r/r_c$ the resulting upper bound on $(F-H_d)/\rho^2$ is
+\[
+ \mu\int_0^1 w\max\{\rho^{-1},2|t(Ct^2-B(1-v))|\}\,dt
+ -\mu^2B^2v^2/d+2\mu K-d/(d-1)^2. \tag{B1}
+\]
+For $r\ge r_c$ let $H=\sgn(t)$. Then $|P_r|=HP_r$, $\int |P_r|=rr_0-\mu\|H_3\|^2$ and $H_d=r_0^2-\mu\|H_3\|^2$.
+Subtract $H_d$ and use $\max(|P_r|,\mu|q|)-|P_r|=\sup_{|f|\le1}(\mu fq-|P_r||f|)$ pointwise. A measurable maximiser is $\sgn(q)\mathbf1_{\{\mu|q|>|P_r|\}}$. Thus
+\[
+ F-H_d=-(r-r_0)^2+\sup_{|f|\le1}
+ \{2\mu\langle f,q\rangle-\mu\|q\|^2-2\!\int |P_r||f|\}.
+\]
+Write $m(t)$ for the average of $|f|$ over the angles and the two latitude signs, $J_i=\int_0^1t^iw(t)m(t)\,dt$, $J=J_1$, $N=\|\Pi_3 f\|/\rho$. Since $q=\Pi_3q$ and $H_3=\rho t(B-Ct^2)$,
+\[
+\begin{aligned}
+ 2\langle f,q\rangle-\|q\|^2&=\|\Pi_3 f\|^2-\|q-\Pi_3 f\|^2,\\
+ \int |P_r||f|&=r\sqrt d\,\rho J-\mu\rho^2(BJ-CJ_3).
+\end{aligned}
+\]
+The maximum over all real $r$ of $-(r-r_0)^2-2r\sqrt d\,\rho J$ occurs at $r_0-\sqrt d\,\rho J$ and equals $\rho^2(dJ^2-2DJ)$, since $r_0\sqrt d=\rho D$. Enlarging the range of $r$ gives
+\[
+ (F-H_d)/\rho^2\le\sup_{|f|\le1}
+ \{\mu N^2+dJ^2-2(D-\mu B)J-2\mu C J_3\}.
+\]
+Finally $0\le m\le1$ and $\int_0^1 tw(t)\,dt=1/(d-1)$. Thus it suffices to show
+\[
+ \mu N^2+dJ^2\le 2(D-\mu B)J+2\mu CJ_3,\qquad 0\le J\le 1/(d-1). \tag{B2}
+\]
+
+\noindent\textbf{Angular estimate (by hand).}
+With $z=\sqrt{1-t^2}$ use the four radials
+$R=((d+2)t^3-3t,\ z((d+2)t^2-1),\ tz^2,\ z^3)$,
+$n_j^2=\int R_j^2\,d\sigma$, $g_j=R_j/n_j$. Multiplying by equatorial harmonics of order $j$ gives a basis: homogenisation gives harmonic polynomials, the angular orders are orthogonal, and their dimensions sum to $n=d(d-1)(d+4)/6$. The moments of $t^2,t^4,t^6$ are $1/d,3/[d(d+2)],15/[d(d+2)(d+4)]$, so these norms are rational after squaring. Put
+\[
+ V=(g_3,(g_1-ag_3)/\sqrt{1-a^2},g_0,(g_2-bg_0)/\sqrt{1-b^2}),
+ \qquad |a|,|b|<1.
+\]
+Each $g_j$ is a unit-vector component of $V$. Projecting $\int Vf w\,dt/2$ onto the four angular orders and applying Bessel bounds $N^2$ by the mean squared length of this vector integral. Let $E(t,y),O(t,y)$ be the inner products in the first and last two coordinates. In the expanded square order $|y|\le|t|$, bound the inner $|f|$ by one and average the signs of $y$. Since $(|E+O|+|E-O|)/2=\max(|E|,|O|)$,
+\[
+ N^2\le2\int_0^1twm\,k(t)\,dt,\quad
+ k(t)=\int_0^1w(tu)\max(|E(t,tu)|,|O(t,tu)|)\,du .
+\]
+Put $Z=D-\mu B+\mu Ct^2-\mu k$. It now suffices to lower-bound $\int twmZ-dJ^2/2$. This last expression has \emph{half} the units of slack of (B2).
+
+\noindent\textbf{Small mass (by hand, with the finite checks below).}
+Write $(J_s,\tau,\delta)=(1/500,1/4,1/4)$ for $d=3,4$ and $(17/2000,51/100,9/100)$ for $d=5$. Split at $\tau$ into near and far parts. In the near part take $a=-n_3/n_1$ and $b=-n_0/(3n_2)$ for $d=3,4$, $b=-2/5$ for $d=5$. The even kernel simplifies to
+\[
+ E=\gamma z_t^3z_y^3+\eta t^2y^2z_tz_y,\qquad
+ \eta=(d+1)^2/(n_1^2-n_3^2).
+\]
+For $|y|\le t\le\delta$, $E\ge\gamma(1-\delta^2)^3$.
+For $d=3,4$ bound $|O|$ by $9\delta^2/n_0^2+(d-1)^2\delta^6/(9n_2^2-n_0^2)$, using cancellation of the linear term in $g_2-bg_0$. For $d=5$ the bound is
+$\delta^2[9/n_0^2+(|1/n_2+3b/n_0|+\delta^2|1/n_2+(d+2)b/n_0|)^2/(1-b^2)]$.
+Both bounds are below the displayed lower bound on $E$.
+Take upper chords $z_t^3\le1-A t^2$, $w(y)z_y^3\le1-B' y^2$ on this interval. In $d=3,4$ use $A=147/100$ and $B'=147/100,\,2-\delta^2$ respectively. In $d=5$ round the exact chord slopes down to multiples of $10^{-5}$ and subtract $2\cdot10^{-5}$. Convexity in $t^2$ proves the chords by their endpoints. Integrating $E$ yields
+\[
+ k\le\gamma[1-(A+B'/3)t^2+AB't^4/3]+\eta t^4/3 .
+\]
+The exact identities $D-\mu B=\mu\gamma$ and the finite comparison
+$\mu[C+\gamma(A+B'/3)-(\gamma AB'+\eta)\delta^2/3]>d/2$
+give $Z\ge dt^2/2$. For $d=5$ the check below extends this to $Z\ge d\min(J_s,t^2/2)$ up to $\tau$. The cumulative near mass at $t$ is at most $\min(J_s,t^2/2)$; integrate it against its own differential to obtain $J_{\rm near}^2/2$. Thus (B2) holds on the near part and $N_{\rm near}^2\le A'J_{\rm near}$ with $A'=2(D/\mu-B+C\tau^2)$.
+On the far part $N_{\rm far}\le\sqrt n\,J_{\rm far}/\tau$ by the addition theorem and the triangle inequality. Expanding both squares on the left of (B2), the extra cost per unit far mass is at most
+$2dJ_s+\mu(2\sqrt{A'nJ_{\rm near}}/\tau+nJ_{\rm far}/\tau^2)$.
+For $d=3,4$ replacing both masses by $J_s$ costs less than $2(D-\mu B)$. For $d=5$, use $J_{\rm far}\le J_s-J_{\rm near}$; the bound increases up to $J_{\rm near}=J_s$ since $J_s\le A'\tau^2/n$. Its value there is less than $2(D-\mu B+\mu C\tau^2)$. This pays the full cost.
+
+\noindent\textbf{Large mass (by hand, finite integration in dimension five).}
+Bessel gives $N^2\le J_0/\rho$. In all three dimensions $0\le m(t)w(t)\le1$, since $w(t)=(1-t^2)^{(d-3)/2}\le1$.
+If $0\le p\le1$ on $[0,1]$ and $A=\int p$, then $\int xp(x)\,dx\ge A^2/2$: integrate $(x-A)(p(x)-\mathbf1_{[0,A]}(x))\ge0$.
+First apply this with $p(t)=wm$ to get $J\ge J_0^2/2$. Next put $x=t^2$, $p(x)=(wm)(\sqrt x)$. Its mass is $2J$ and its first moment is $2J_3$, so $J_3\ge J^2$. For $d=3,4$, on $J\in[J_g,1/(d-1)]$, $J_g=.123,.131$, respectively, check
+$\sqrt J[2(D-\mu B)-(d-2\mu C)J]\ge\sqrt2\mu/\rho$ at the endpoints. The left side is concave there. In $d=5$ start at $J_g=.130$ and let $T=2t(D-\mu B+\mu Ct^2)-\mu/\rho$. For any rational $l$,
+$\int wmT-dJ^2\ge lJ-dJ^2-\int w(lt-T)_+$.
+Test both ends of each of 128 equal $J$-intervals. For midpoint $J'$ put $t'=\sqrt{1-(1-(d-1)J')^{2/(d-1)}}$, and take the nearest multiple of $1/32768$ to $T(t')/t'$. Any rational proposal is valid.
+
+\noindent\textbf{Numerical lemma (by computer).}
+(B1) is negative everywhere, and (B2) holds throughout the remaining mass ranges. Here are sufficient instructions to regenerate the inequalities. Use a closed uniform grid in $(t,u)$ of $4096\times1024$. Enclose $k$ on each $t$-cell by summing upper bounds of its integrand on the $u$-cells. For a mass interval use the following successive right ends and Gram parameters in matching order:
+\[
+\begin{array}{c|l|l}
+d&\text{right ends}&a\\\hline
+3&.010,.040,.123&-.765,-.735,-.650\\
+4&.006,.025,.050,.131&-.739,-.720,-.680,-.630\\
+5&.021,.041,.068,.096,.130&-.70,-.656,-.585,-.525,-.465
+\end{array}
+\]
+Use $b=-.4$ throughout in $d=3,4$ and $b=(-.4,-.4,-.55,-.58,-.59)$ in $d=5$.
+Starting at $J_s$, give cell $i$ its lower price $Z_i$ and capacity $(2i+1)/(2\cdot4096^2)$, multiplied in $d=5$ by the cell supremum of $w$. Fill the cheapest cells first, the last fractionally. Exchanging mass proves this minimises the relaxed cost, even for negative prices. Subtract $dJ^2/2$; the minimum on each linear-cost piece is at an end by concavity. Test every intervening capacity sum and both mass-range endpoints.
+For the $d=5$ near transition use the same grid, the analytic $E$, and check $Z_i\ge d\min(J_s,t_{\rm right}^2/2)$ on cells meeting $[\delta,\tau]$. For its large mass integral use 4096 upper rectangles. For (B1) use $512\times64$ cells in $(t,v)$ for $d=3,4$, and $4096\times512$ for $d=5$. Use $\rho^{-1}=1,\pi/4,2/3$ and $\pi<22/7$ in upper estimates.
+Round outwards to multiples of $2^{-22}$, take all four corners in products and verify the inequalities defining each square-root endpoint by integer squaring. Accumulate final costs as rationals. The minimum intermediate half-slacks exceed respectively $5.0391\cdot10^{-6},1.7159\cdot10^{-6},1.7604\cdot10^{-5}$. The $d=5$ near-transition and large-mass checks return lower bounds $77547/33554432$ and $570499671/536870912000$. These tests and the small-mass calculation cover all radii and masses; direct substitution at $(r_0,0)$ gives equality.
+
+\section*{Appendix C. Half weight in every dimension from six onwards}
+\noindent\textbf{Theorem (computer-assisted).}
+On the probability sphere $S^{d-1}$, $d\ge6$ integral, the maximum of $|B_\mu[a,b]|$ over all measurable real $|a|,|b|\le1$ is $H_d(\mu)$ for $0\le\mu\le1/2$. For the small-radius part of this theorem the variables are two actual strategies.
+
+\noindent\textbf{Three radius estimates (by hand).}
+Put $h=1/d$, $x=\sqrt d\,|t|$, $w=(1-hx^2)^{(d-3)/2}$ up to $h^{-1/2}$ and zero thereafter, $\beta=\sqrt d/\rho=\int w\,dx$, $c=C/d$, $k=dK$. The limiting weight at $h=0$ is $e^{-x^2/2}$. Put $u=(a+b)/2$, $f=(a-b)/2$, align the dipole $u_1=r\psi$, $v=\beta r/(\mu B)$, and $v_0=D/(\mu B)$. In this proof $\mu=1/2$ until the interpolation step. We have
+\[
+\begin{gathered}
+ D=\frac1{1-h},\quad B=\frac{1+4h}{2(1-h^2)},\quad
+ c=\frac{(1+2h)(1+4h)}{6(1-h^2)},\\
+ k=\frac{1+4h}{6(1-h)(1+h)^2},\qquad \gamma=\frac{6c}{1+3h}.
+\end{gathered}
+\]
+Since $\|u\|^2+\|f\|^2\le1$, the decomposition in Section II.2 gives $B_\mu\le\mu+(1-\mu)r^2$. Thus for $0\le v\le v_s$ the scaled excess is at most
+\[
+ P(v_s)=\mu\beta^2+(1-\mu)(\mu Bv_s)^2-D^2+\mu k. \tag{C1}
+\]
+This use of the squared-norm budget requires the physical pair.
+
+For $v\ge1$ the signed field $r\psi-\mu h_3$ has the sign of $t$. Call $p$ a profile if $\beta^2\|\Pi_3 g\|^2\le2\int xw\,p\,\overline{|g|}\,dx$ for every $|g|\le1$, where the bar averages longitude and both latitude signs. In the gain over the absolute signed field insert $\sup_{|g|\le1}(\mu gq-|g||P_r|)$; the square completion in $q$ gives $\mu\|\Pi_3g\|^2$. The unperturbed base gives $-(D-\mu Bv)^2$. Taking the positive part using $\overline{|g|}\le1$, the scaled excess is at most
+\[
+ U(v,p)=-(D-\mu Bv)^2+2\mu\int xw[p(x)-cx^2-B(v-1)]_+\,dx. \tag{C2}
+\]
+This also bounds the auxiliary functional at those radii. If $p_\dagger\le cx^2+B(v_\dagger-1)$ everywhere for an anchor $v_\dagger\ge1$, the integral is zero for every $v\ge v_\dagger$. At $v=v_0$ the hemisphere gives equality.
+
+\noindent\textbf{Construction of profiles (by hand).}
+In the new variable the four radials in angular order are, with $z=\sqrt{1-hx^2}$,
+\[
+ g_0=A_0x[(1+2h)x^2-3],\quad g_1=A_1z[(1+2h)x^2-1],\quad
+ g_2=A_2xz^2,\quad g_3=A_3z^3 ,
+\]
+where $(A_0^2,A_1^2,A_2^2,A_3^2)=((1+4h)/(6(1-h)),B,6c,\gamma)$ by the moments in Appendix B. For any pair $|a|,|b|<1$, form the two-plane kernel of that appendix with these radials. Its angular profile is
+$K_{ab}(x)=\int_0^1w(xy)\max(|E(x,xy)|,|O(x,xy)|)\,dy$.
+The proof there, changing latitude variables, gives exactly the profile inequality above. Bessel and $g^2\le |g|$ give the second profile $\beta/(2x)$. Mixtures with nonnegative weights of sum one preserve the inequality. A split profile uses $(1+\epsilon)K_{ab}$ on $x<\tau$ and $(1+1/\epsilon)\beta/(2x)$ elsewhere. Indeed split $g$ on these sets and apply $\|A+B\|^2\le(1+\epsilon)\|A\|^2+(1+1/\epsilon)\|B\|^2$ to the two projections.
+
+\noindent\textbf{Dimension and radius coverage (by computer).}
+The inputs are 10 singleton blocks $h=1/6,\ldots,1/15$ (reciprocals of the integers), and 16 intervals $[i/256,(i+1)/256]$, $0\le i<16$. Each has a rational $v_s\ge1$, an anchor $v_\dagger\ge v_s$, a fixed anchor profile and successive triples (left radius, right radius, profile index). Read each rational profile in the supplementary table as $(a,b,A,\tau,G)$. For $\tau=0$ use $AK_{ab}+G\beta/(2x)$, $A,G\ge0$, $A+G=1$. For $\tau>0$ use $AK_{ab}$ below the cut and $G\beta/(2x)$ above it, where $A>1$ and $G=1+1/(A-1)$. The field \texttt{profile} holds the anchor, and each cell's index selects an entry of \texttt{profiles}. Validate $|a|,|b|<1$, all mixture or split weights and split-cell alignment. Recompute all bounds over each whole block. Accept exactly if
+\[
+\begin{gathered}
+ P(v_s)<0,\qquad U(v,p_i)<0\text{ throughout every listed cell},\\
+ p_\dagger(x)\le cx^2+B(v_\dagger-1),\qquad D-\mu Bv_\dagger>0 .
+\end{gathered}
+\]
+Check initial and final radii and pairwise adjacency as rational equalities. Check the exact union of the dimension blocks. For example the singleton $d=6$ starts at $887/512$, ends at $45655/16384$ and uses the pure angular anchor $(-7/10,-3/5)$. For $d=7$ use $(-13/20,-11/20)$ and for $d=8,9$ use $(-3/5,-2/5)$. For $d=10,\ldots,13$, $d=14,15$, and the continuum tail, the anchor pairs are $(-3/5,-2/5),(-1/2,-9/20),(-9/20,-2/5)$, respectively, with cuts $5/2,5/2,11/4$ and $\epsilon=1/10$. Profiles on the intermediate cells may differ from the anchor.
+
+Here is interval pseudocode for the integral. Use both mesh sizes as printed in the supplementary table (already doubled from the search grid). Use uniform cells on $[0,8]$ for $x$ and $[0,1]$ for $y$. Enclose each positive normalisation by its endpoint values (all four squares increase in $h$; for $\gamma$ write $\gamma=\frac{(1+2h)(1+4h)}{1+3h}\cdot\frac1{1-h^2}$: both factors are positive and increasing, the first because its derivative has the positive numerator $3+16h+24h^2$). Use interval evaluation for $k$ itself. Enclose the radials, two Gram products and weight on each rectangle; integrate the upper endpoint of the larger modulus times $w(xy)$ in $y$. This produces a cell upper bound on the angular price. Write the full price as $p_0+s/x$. For a radius cell $[v_1,v_2]$ and latitude cell $[x_1,x_2]$, lower-bound $L=cx^2+B(v_1-1)$, upper-bound $p_0,s,w$, and use the mean of the endpoint values of $[x(p_0-L)+s]_+$ times the cell width and upper weight. This is the chord bound for a convex function. Subtract a lower bound on $(D-\mu B[v_1,v_2])^2$. For the anchor compare pointwise on each cell. The singular part is only used away from zero at a split anchor.
+
+For a block $[\alpha,b]$ an upper bound on $w$ at the left latitude endpoint is $e^{-A}$, where
+\[
+ A=(1-3b)x^2\sum_{j=0}^{19}\min(1,\alpha x^2)^j/[2(j+1)] .
+\]
+This follows by expanding $-\log(1-hx^2)$ on the support. Set the weight to zero when the whole block is beyond support. Use $(1+A/2^{19})^{-2^{19}}$ as a rational upper bound. For singleton dimensions one may use the exact integer or half-integer power. The same rectangles give an upper bound on $\beta$.
+When $\alpha\ge1/64$ there is no tail beyond 8. Otherwise $\lambda=1-3b\ge29/32$, $w\le e^{-\lambda x^2/2}$. The missing $\beta$ is at most $e^{-32\lambda}/(8\lambda)<10^{-6}$. For the Gram pairs used on unbounded blocks $|a|,|b|\le.7$. On support bound $|g_j(y)|$ respectively by $2y(2y^2+3),2(2y^2+1),2y,2$. In $xK_{ab}$ integrate these bounds in $y\in[0,x]$ with Gaussian moments of orders $0,1,2,3$ bounded by $2,2,2,3$. In a Gram block use $1/(1-a^2),1/(1-b^2)<2$. Expanding gives $xK_{ab}\le5000x^3$ for $x\ge8$. Its missing integral is below $5000(64/\lambda+2/\lambda^2)e^{-32\lambda}<10^{-6}$. Charge that amount before multiplying by $2\mu$. For a Bessel tail check its largest allowed multiple is below $cx^2-B$ at 8; it then remains below.
+
+Use rationals or outward-rounded intervals for endpoints, roots and the sum of nonnegative terms (for $n$ terms the replay uses a multiplicative addition-error allowance and an underflow allowance). The archive contains 931 radius cells in 26 blocks. The reader prints block and cell counts, the largest intermediate upper endpoint (below $-7.9365\,10^{-6}$), and the smallest certified $D/(Bv_\dagger)$ (above $.50135559$). All three regions now cover the physical radii. At $\mu=0$ dipole duality gives $\|a_1\|\le\int|\psi|=r_0$; interpolate the affine inequality for each actual pair between zero and $1/2$. Reversing one strategy gives the absolute value. The finite-matrix implication in Section II.1 then gives the stated lower bound.
+
+\section*{Appendix D. The seven critical weights}
+\noindent\textbf{Theorem (computer-assisted).}
+For each integer $6\le d\le12$, the hemisphere attains the classical norm of $\Pi_1-\mu\Pi_3$ throughout $0\le\mu\le D/(B+\gamma)$. The upper endpoint is sharp. Use the normalisations of Appendix C, including $k=dK$, $\beta=\sqrt d/\rho$, and the radials $g_j$ with normalisations $A_j$. It suffices to prove the upper inequality at the endpoint by affinity, as in Appendix C.
+
+\noindent\textbf{Physical mass and price (by hand).}
+Let $H=\sgn(t)$, $u=(a+b)/2$, $f=(a-b)/2$, $u_1=r\psi$ after rotation. Write $p=1-Hu$, $s=1-r/r_0$, $m=Ds$. Then $0\le p\le2$, $|f|\le\min(p,2-p)$, and $\int xw\bar p=m$ by the dipole identity. In particular $\int xw\overline{|f|}\le m$. A price $P(x,\omega)$ pays the reward if
+$\beta^2(\mu\|f_3\|^2-\|f_1\|^2)\le2\mu\int xw\overline{P|f|}$.
+The tangent inequality $-\|u_3\|^2\le\zeta^2\|H_3\|^2-2\zeta\langle u,H_3\rangle$ is valid for any real $\zeta$. Substituting $u=H(1-p)$ into the agreement terms gives the upper bound
+$m^2-2(D-\mu\zeta B)m+\mu k(\zeta-1)^2-2\mu\zeta c\int x^3w\bar p$ plus the reward.
+Add $2\mu\ell(m-\int xw\bar p)=0$ for any real $\ell$. Maximising the remaining affine expression at the triangle vertices $(p,|f|)=(0,0),(1,1),(2,0)$ bounds $\beta^2(B_\mu-H_d)$ by
+\[
+\begin{aligned}
+ &m^2-2(D-\mu\zeta B-\mu\ell)m+\mu k(\zeta-1)^2\\
+ &\qquad+2\mu\int xw\,\overline{\max(0,-2T,P-T)},\qquad T=\zeta c x^2+\ell .
+\end{aligned}\tag{D1}
+\]
+This derivation keeps the actual disagreement through the mass estimate.
+
+\noindent\textbf{Two circle inequalities (by hand, one scalar bound by computer).}
+For $|g|\le1$, $\|(\Pi_1+\Pi_3)g\|^2\le C_0=80/(9\pi^2)$ and $\|(\Pi_1+\Pi_3)g\|^2\le C_1\int|g|$, $C_1=193/200$. It suffices to prove these on the circle: test against a unit harmonic in the two degrees, restrict to a random great circle, then use Cauchy over the circles; the averaged squared norm of the test is one.
+For the first bound the dual optimiser is the sign of a trigonometric polynomial with frequencies 1 and 3. It has one or three sign jumps per half circle. If the successive gaps are $a,b,c$ with sum $\pi$ (one jump is the limiting case $0,0,\pi$), integration by parts gives energy $8(3-2\sum\cos(ja))/(j\pi)^2$ in frequency $j=1,3$. Write $q=\prod\sin(a/2)$ and $L=\prod(1+2\cos a)$, products over the three gaps. Then $\sum\cos a=1+4q$, $\sum\cos3a=1-4qL$. Jensen gives $q\le1/8$; the arithmetic--geometric mean inequality gives $L\le8$ when the factors are positive, and otherwise at most one factor is negative. Substitution proves $C_0$.
+For $C_1$ take $Y=\sqrt2(\cos A\cos t+\sin A\cos(3t+b))$ of unit norm, $0\le A\le\pi/2$, $0\le b\le\pi$ by rotations, signs and reflection. Maximising $\langle g,Y\rangle^2/\int|g|$ gives $\sup_{0\le l\le2}\int(2l|Y|-l^2)_+$ by scalar square completion ($|Y|\le2$). Use 512 uniform $t$ nodes with step $h_0=2\pi/512$, $A$ spacing $2h_0$, $b$ spacing $4h_0$, including endpoints. At a direction node sort $|Y|$ in decreasing order, with prefix sums $S_j$; the discrete supremum is $\max_j S_j^2/(512j)$ by optimising $l$ and the occupied nodes. The positive part is convex and $4$-Lipschitz in $Y$. Linear interpolation costs at most $4\cdot13h_0^2/8$ since $\|Y''\|_\infty<13$. For a fixed $g$ round the direction of its projection to the nearest node; the scalar product with the unit direction is at least $1-(h_0^2+4h_0^2)/2$ by the cosine difference formula. Divide by this number squared after adding the interpolation error. Rigorous half-angle square roots and sine/cosine addition enclose all grid values. The computed upper bound is below $.964702<C_1$. Consequently Parseval gives $B_\mu\le\mu C_0+(1-\mu)r^2$, by applying the first bound to $a,b$ and the parallelogram law. The second bound gives the radial Bessel price $C_1\beta/(2x)$.
+
+\noindent\textbf{Prices for the coupled cells (by hand).}
+The two-plane price of Appendix B, in the scaled radials of C, will be denoted $K_{ab}$. Convex mixtures and Young splits with the Bessel price are valid. Four refinements used by the data are as follows.
+
+\emph{Dipole subtraction.} For Hilbert-space vectors, $\mu\|X\|^2-\|Y\|^2\le\mu\|X-tY\|^2/(1-\mu t^2)$ if $1-\mu t^2>0$ (the difference is $\|Y-\mu tX\|^2/(1-\mu t^2)$). In angular orders $j=0,1$ use separate parameters $t_j$ and set
+\[
+ \widetilde g_j=(g_j-t_j d_j)/\sqrt{1-\mu t_j^2},
+ \quad d_0=x,\quad d_1=\sqrt D\sqrt{1-hx^2}.
+\]
+Check both denominators, then form $K_{ab}$ with these two replacements. For $t_1=-3/8$ the numerator is $g_1+(3/8)d_1$.
+
+\emph{Far mass.} Split at $\tau>0$. If $A$ upper-bounds the near price, $\beta\|f_{3,N}\|\le\sqrt{2A m_N}$; the addition theorem gives $\beta\|f_{3,F}\|\le\sqrt n\int_F w\overline{|f|}$, $n=d(d-1)(d+4)/6$. In the squared sum of norms reserve the original near price. For the far price use $S/x$ with
+$S=\sqrt{2At}+(nm-t)/(2\tau)$ at $t=\min(nm,2A\tau^2)$. Indeed the cross term and far square divided by $2\int_F w\overline{|f|}$ are at most this expression at $t=nm_N$, since $m_N+m_F\le m$. Maximising gives the stated $t$.
+
+\emph{Angular residues.} Put $a=-\sqrt{B/\gamma}$, $z=\sqrt{1-hx^2}$, write $g_1=a g_3+R_1$, $g_0=b g_2+R_0$. Apply $\|aX+Y\|^2\le\|X\|^2+\|Y\|^2/(1-a^2)$, and its version with $b$. For the leading terms put $W(\omega)=\int(g_3,g_2)f\,w\,dx/2$ on the full signed $x$ interval, extending $g_3$ evenly and $g_2$ oddly. In $L^2(S^{d-2};\mathbb R^2)$ these terms are the squared norms of the angular projections of $W_1$ onto orders $3,1$ and of $W_2$ onto $2,0$. Their sum is at most $\|W\|^2$ by Bessel. Expanding this square as in B and averaging the two inner latitude signs replaces $|E\pm O|$ by $\max(E,O)$ on positive latitudes, since both products there are nonnegative. This gives the leading price
+$K_0=\int_0^1w(xy)\max(g_3(x)g_3(xy),g_2(x)g_2(xy))\,dy$.
+For the projected order-one residue take the axis $e$ of its coefficient vector (arbitrary if zero). Then its unit angular factor is $\sqrt{d-1}\,\omega\cdot e$. Cauchy with measure $xw|f|$ of mass at most $m$ gives the additional price
+\[
+ \frac m2\left\{\frac{(R_0/x)^2}{1-b^2}
+ +\frac{(d-1)B(1+h)^2x^2 z^2}{1-B/\gamma}(\omega\cdot e)^2\right\}.
+\]
+Here $R_1=\sqrt B(1+h)x^2z$. The radial variant bounds $(\omega\cdot e)^2$ by one. In the angular variant use $b=-A_2/(3A_0)$, $\delta=9A_0^2-A_2^2$, $L=[3A_0^2(1+2h)-A_2^2h]/\sqrt\delta$. Then $R_0/(x\sqrt{1-b^2})=-\sqrt\delta+Lx^2$. Applying dipole subtraction to this residual replaces its square by $[Lx^2-(1-\eta)\sqrt\delta]^2/(1-\mu\eta^2\delta)$; verify $\delta>0$ and the positive denominator. All angular variants share the same $e$ because their order-one residue is the same. Integrate $|\omega\cdot e|$ on $[0,1]$ with density $\rho_{d-1}(1-y^2)^{(d-4)/2}$.
+
+\noindent\textbf{Equatorial strip (by hand, pointwise comparisons by computer).}
+For $0\le s\le s_0$ take $\ell=\gamma$, $\zeta=1-Bm/k$, $M=Ds_0$, $z_0=1-BM/k>0$. Verify $P\le\gamma+z_0cx^2$ with prices evaluated at the upper budget $M$. Thus the integral in (D1) vanishes and the bound is $(1-\mu B^2/k)m^2=-8(d+2)m^2/[(d-1)(3d+7)]$. This includes equality at $m=0$.
+For a positive cut use the far-mass price with the near Gram pair $(-\sqrt{B/\gamma},-3/5)$. At $x\le1/8$, $y\le x$, the even product is bounded by $\gamma+A x^2y^2$, $A=B(1+h)^2/(1-B/\gamma)$. The odd product is bounded by $xy[9A_0^2+(A_2+9A_0/5)^2/(1-9/25)]$. Test the latter $\le\gamma$ and $A/64\le z_0c$. Compare the interval price on the remaining near cells, and $S\le x(\gamma+z_0cx^2)$ on far cells. With cut zero use the angular residue at $\eta=1$, $|\omega\cdot e|=1$. On $x\le1/8$, $K_0\le\gamma$ if $6c/64\le\gamma$; the remaining price is at most $Mx^2[b_1+b_0/64]/2$, where $b_1=(d-1)B(1+h)^2/(1-B/\gamma)$ and $b_0=L^2/(1-\mu\delta)$. Compare this coefficient with $z_0c$. Use whole-cell enclosures on the rest of the support.
+
+\noindent\textbf{Reading the rational table (input conventions).}
+Each dimension supplies $(s_0,\tau)$ under \texttt{local}, three mesh sizes and rows $(s_L,s_R,\mathrm{test})$. Tags \texttt{p} and \texttt{d} select the small-radius bound with constant $1$ or $C_0$, respectively. The tag $(\mathtt{s},i,e,\tau,\zeta,\ell)$ selects one price; $(\mathtt{m},\zeta,\ell,\mathrm{terms})$ selects the sum of prices $(i,e,\tau)$ with positive weights $n/10^6$, one for each term $(i,e,\tau,n)$. Require $\sum n=10^6$. The field $e$ in a data row is a numerical selector. Indices start at zero.
+\[
+ (a_i,b_i)=(-\sqrt{B/\gamma},-3/5),\quad(-7/10,-3/5),\quad
+ (-3/5,-1/2),\quad(-9/20,-2/5)
+\]
+in index order $0,1,2,3$. Write $K=K_{a_i b_i}$ and $Q=C_1\beta/(2x)$. For $\tau=0$, $0\le e\le1$, take $eK+(1-e)Q$. For $\tau>0$, $e>0$, use $(1+e)K$ below the cut and $(1+1/e)Q$ above it. For $e=-1$ use the far-mass price at $\tau>0$ with near price $K$; a positive strip cut uses pair zero. For the following cases $\tau=0$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $e=-2$: use the radial residue with $i=0$, $b=-4/5$, and bound $(\omega\cdot e_{\rm axis})^2$ by one.
+\item $e=-3$: use the angular residue with $\eta=0,1/2,1$ for $i=0,1,2$, respectively. Use the same axis in every term of a mixture.
+\item $e=-4$: use the dipole-subtracted Gram price with $(a,b,t_0,t_1)=(-1/4,-1/2,0,-3/8)$ for $i=29$ and $(0,-3/5,0,-3/4)$ for $i=40$. These are the only such indices in the table.
+\end{itemize}
+
+\noindent\textbf{Numerical lemma (by computer).}
+In dimension order $6,\ldots,12$ the strip ends are $(1/64,\allowbreak 1/128,\allowbreak 1/128,\allowbreak 1/256,\allowbreak 1/256,\allowbreak 1/64,\allowbreak 1/512)$, and the cuts in $x$ are $(1,1,9/8,1,9/8,0,1)$. The supplementary input gives 10, 14, 14, 12, 13, 11 and 24 successive closed cells in $s$, respectively. Check rational adjacency from $s_0$ to 1. A small-radius row uses the Parseval bound of C or its $C_0$ version above. Every other row specifies $\zeta,\ell$ and one price or a convex mixture with rational weights. Evaluate all mass-dependent prices at $M=D s_{\rm right}$. Enclose the polynomial outside the integral of (D1) at both ends of the $m$ cell; it is convex. Enclose the integral on the $x,y$ grids of C with $(2048,256)$ subdivisions for $d=6,7,8$ and $(4096,512)$ thereafter. Truncate $x$ at the first mesh endpoint past $\sqrt d$; in the last cell clip the base of $w$ and $z^2$ to $[0,1]$. The third mesh size is 32 for $d=6,7,8$ and 64 for $d=9,\ldots,12$. It subdivides $|\omega\cdot e|$ uniformly when a price depends on angle. Only the latter four dimensions use such prices in the coupled cells; for angle-independent cells the angular mass is exactly one.
+Writing $P\le A+S/x$ with cellwise upper constants and $T\ge T_0$, integrate the chord between the two endpoint values of $\max(0,-2T_0x,(A-T_0)x+S)$ with an upper weight; this includes $x=0$. Compute $\beta^2=d/\rho^2$ from $\rho_3=1,\allowbreak \rho_4=4/\pi,\allowbreak \rho_{d+2}=d\rho_d/(d-1)$ (use $\rho_2=2/\pi$ when needed). Enclose $\pi$ by Machin's alternating series. Require strictly negative upper endpoints on all 98 cells. The reader prints dimension, rational weight, cell count and worst upper endpoint in each dimension. The largest was below $-5.2688\cdot10^{-7}$.
+
+\noindent\textbf{Sharpness (by hand).}
+Take $a=\sgn(t-eY)$, $b=\sgn(t+eY)$, with $e>0$ small and $Y$ a real degree-three equatorial harmonic of norm one. Set $l=e|Y(\omega)|$. Off $|t|<l$ we have $(u,f)=(H,0)$; inside it $(u,f)=(0,-\sgn Y)$. In the original signed latitude, $d\sigma=(\rho/2)w(t)\,dt\,d\omega$ with $d\omega$ a probability. For each smooth harmonic test $\phi$ of degree one or three, Taylor expansion in this symmetric interval gives
+\[
+ \langle f,\phi\rangle=-\frac{\rho}{2}\int\sgn Y
+ \int_{-l}^l w(t)\phi(t,\omega)\,dt\,d\omega
+ =-\rho e\int Y(\omega)\phi(0,\omega)\,d\omega+O(e^3).
+\]
+In the orthonormal angular basis of B the equatorial trace has zero pairing with $Y$ except in angular order three, where $g_3(0)=\sqrt\gamma$. Summing the squares of the coefficients in each finite-dimensional space gives $\|f_1\|^2=O(e^6)$ and $\|f_3\|^2=\rho^2\gamma e^2+O(e^4)$.
+Write $\delta u=u-H=-H\mathbf1_{\{|t|<l\}}$. The constant term in each test cancels between the two latitudes, so $\|(\delta u)_1\|+\|(\delta u)_3\|=O(e^2)$. For the two linear terms in the energy, $w(t)=1+O(t^2)$ and $\int Y^2=1$ give
+\[
+\begin{aligned}
+ \langle\delta u,\psi\rangle
+   &=-\rho\sqrt d\int\!\int_0^l t w(t)\,dt\,d\omega
+     =-\rho\sqrt d\, e^2/2+O(e^4),\\
+ \langle\delta u,H_3\rangle
+   &=-\rho^2\int\!\int_0^l t(B-Ct^2)w(t)\,dt\,d\omega
+     =-\rho^2 B e^2/2+O(e^4).
+\end{aligned}
+\]
+Since $H_1=r_0\psi$ and $r_0\sqrt d=\rho D$, the agreement changes its dipolar energy by $-\rho^2De^2+O(e^4)$ and its cubic energy by $-\rho^2Be^2+O(e^4)$. Inserting these energies and those of $f$ in $B_\mu=\|u_1\|^2-\|f_1\|^2-\mu\|u_3\|^2+\mu\|f_3\|^2$ gives $B_\mu-H_d=\rho^2[\mu(B+\gamma)-D]e^2+O(e^4)$ for each fixed $\mu$. This proves loss of signed optimality above the threshold. For absolute optimality this also suffices while $H_d\ge0$. If $H_d<0$, the field $\rho t(D-\mu B+\mu Ct^2)$ changes sign on the positive half-sphere (its integral against the hemisphere is negative and its endpoint is positive). Holding the first hemisphere fixed and taking the second sign equal to that field gives a value strictly above $|H_d|$. The same argument applies in Appendix B.
+
+\section*{Appendix E. A four-dimensional bound above the hemisphere threshold}
+\noindent\textbf{Theorem (computer-assisted).}
+Set $\mu=99/200$, $\sigma=-11/40$, $S=6659/10000$. Then
+$\sup_{|a|,|b|\le1}|B_\mu[a,b]|\le S$ on $S^3$, hence $K_G(4)\ge10000/6659$.
+Here all sphere measures are probabilities. The proof uses only quadratic moments.
+
+\noindent\textbf{Reduction (by hand).}
+Write $u=(a+b)/2$, $f=(a-b)/2$ and rotate $u_1=r\psi$, $\psi=2t$, $r\ge0$.
+Put $U=8t^3-4t$, a unit zonal cubic, and $P=r\psi-\mu\sigma U$.
+The square $\|u_3-\sigma U\|^2\ge0$, the choice $q=f_3$ and $|u|+|f|\le1$ bound $B_\mu$ by
+$F=2\int\max(|P|,\mu|q|)-r^2-\mu\|q\|^2+\mu\sigma^2$.
+A sign change handles the absolute value. Expand $q=\sum_{j=0}^3 R_j(t)v_j(\omega)$ into the four angular degrees on $S^2$. With $z=\sqrt{1-t^2}$ the unit radial factors are
+\[
+ (R_0,R_1,R_2,R_3)=(U,\ 4z(6t^2-1)/\sqrt{15},\
+ 8tz^2/\sqrt5,\ 8z^3/\sqrt{35}).
+\]
+Orthogonality gives $\|q\|^2=\sum_j\int v_j^2$ and $\int v_i v_j=0$ for $i\ne j$.
+Write $L=R_0v_0+R_2v_2$, $M=R_1v_1+R_3v_3$. Let $I(r,v)$ be the integral of
+$\max(|P|,\mu|L+M|)+\max(|P|,\mu|L-M|)$ against $4z\,dt/\pi$ on $[0,1]$.
+Averaging opposite latitudes and adding two zero means bounds $F$ by the supremum in $v\in\mathbb R^4$ of
+\[
+ J=I-r^2+\mu\sigma^2-\mu|v|^2+2b_{02}v_0v_2+2b_{13}v_1v_3 .
+\]
+The two simultaneous sign changes in the coordinate pairs allow $v_2,v_3\ge0$. Multipliers may depend on the radius.
+
+\noindent\textbf{Compact domain (by hand).}
+Cauchy and $\max(A,B)^2\le A^2+B^2$ give
+$F\le2\sqrt{r^2+\mu^2\sigma^2+\mu^2\|q\|^2}-r^2-\mu\|q\|^2+\mu\sigma^2$.
+Maximising in $\|q\|^2\ge0$ gives upper bounds $0.662$ for $r\le0.30$ and $0.627$ for $r\ge1.65$ (use the endpoint in each monotone branch).
+For the remaining radii use $b_{02}=.12$ and the seven roots below. In units of $L^{-1}=2^{-22}$ each closed root has lower and upper integer corners
+$(\lfloor La\rfloor,-LV,-LV,0,0)$ and $(\lceil Lb\rceil,LV,LV,LV,LV)$. Rounding the radial endpoints outwards permits overlap between successive roots.
+\[
+\begin{array}{c|rrrrrrr}
+a&.30&.50&.66&.75&.81&.89&1.05\\
+b&.50&.66&.75&.81&.89&1.05&1.65\\
+V&3&4&6&7&8&8&6\\
+b_{13}&.16&.24&.30&.34&.36&.36&.30
+\end{array}
+\]
+For an interval $[a,b]$, $Z=|v|^2$, the bound for $J$ is
+$2\sqrt{b^2+\mu^2\sigma^2+kZ}-a^2+\mu\sigma^2-\lambda Z$,
+where $\lambda=\mu-\max(b_{02},b_{13})$, $k=1.448\mu^2$.
+Indeed the two radial Gram blocks have diagonal one and off-diagonal moduli $1/\sqrt5,1/\sqrt{21}$, by integration of the four polynomials above. Thus their norms are below $1.448$.
+At $Z=V^2$ check that the displayed bound is below $S$ and has negative derivative; concavity covers the exterior.
+
+\noindent\textbf{Finite certificate (by computer).}
+Use $x\in[0,1]$, $t=2x/(1+x^2)$, $z=(1-x^2)/(1+x^2)$ and $W=8(1-x^2)^2/[\pi(1+x^2)^3]$.
+Form the six functions $W(\psi,-\mu\sigma U,\mu R_0,\ldots,\mu R_3)$.
+On a uniform grid of 256 intervals evaluate these functions including the trapezoidal weights. For each function $g$ the integrated interpolation error on a cell of width $h$ is at most $h^3\sup|g''|/12$, by integrating $(x-a)(b-x)/2$. The sum of the two maxima is convex in its arguments. Hence the endpoint trapezoid bounds the interpolated integrand from above; add twice the six interpolation errors times $|r|,1,|v_0|,\ldots,|v_3|$, respectively. Call the six nonnegative integrated errors $E_i$. The nodal sum is convex in $(r,v)$, being a positive sum of maxima of absolute affine functions. Adding $2E_0|r|+2E_1+2\sum_{j=0}^3E_{j+2}|v_j|$ preserves convexity. This convex upper bound can therefore be interpolated at the box vertices. Each $g=Cp(x)/(1+x^2)^6$; differentiate twice and use interval Horner on each cell. Rational square-root enclosures and the alternating Machin series for $\pi$ suffice.
+
+For a box in coordinate order $(r,v_0,v_1,v_2,v_3)$ write $\Delta_i$ for its half-widths. At the 32 vertices evaluate the bound for $J$ and add $\Delta_r^2+\mu\sum_j\Delta_j^2$. Indeed independent endpoint interpolation preserves the bilinear terms and increases each square by at most its half-width squared; Jensen applies to the convex upper bound for $I$ above.
+
+The following conventions fix the archived tree. First bound the square-root expression on the box. For $r\in[r_-,r_+]$ let $C=r_+^2+\mu^2\sigma^2$ and $[z_-,z_+]$ be the range of $\sum v_j^2$. Clip $k/\lambda^2-C/k$ to this interval, obtaining $z$; take $h=\sqrt{C+kz}$. Use $h+C/h-r_-^2+\mu\sigma^2+\max_{Z=z_-,z_+}(k/h-\lambda)Z$, adding $10^{-10}$ in the binary64 run. If this guarded value is below $S$, use it; otherwise use the vertex bound. The fixed-point quadrature uses scale $2^{30}$: at each node store the floor of the scaled lower endpoint and the integer radius up to the ceiling of the scaled upper endpoint; the six stored error integers round $2E_i$ upwards at the same scale (here $54152,20977,76279,65919,49068,27482$). The vertex routine rounds the point value upwards after adding $10^{-11}$ and again after adding the half-width correction and $10^{-11}$. Accept when the resulting bound is strictly below $S-10^{-12}$.
+
+Otherwise choose the largest integer width with weights $(143,100,100,100,100)$; ties go to the first coordinate in the stated order. Cut at the floor of the midpoint in integer coordinates, keep the cut in both children, and visit the upper child first. The seven counts $1059,1771,2411,3409,5755,2379,911$ count all visited nodes. The accepted leaves number $530,886,1206,1705,2878,1190,456$; a tree with $n$ accepted leaves has $2n-1$ visited nodes. The supplement \texttt{caixas-E.json} gives the roots and every accepted leaf in traversal order, with both integer corners, test (\texttt{G} for the tangent, \texttt{V} for vertices) and upper bound rounded upwards in units of $10^{-12}$. Its largest leaf bound is $0.665899870639<S$. A reader may check these leaves directly with rational arithmetic and verify that they exactly cover each root by replaying the indicated splits.
+As a negative control $q=0,r=849/1000$ gives
+$(16r/3+32\mu\sigma/15)/\pi-r^2+\mu\sigma^2>0.6650$: the auxiliary functional bounded here cannot certify the target $0.6650$. This says nothing about the value of the game itself.
+Finally, integrate the continuous kernel over each pair of partition cells. Finite sign strategies give continuous admissible strategies, and the unit-vector strategy constant at a representative of each cell converges uniformly to the identity, whose value is one. This proves the stated finite-matrix bound.
+
+\par\endgroup
+
+\footnotesize
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AGT} A.~Ac\'in, N.~Gisin, B.~Toner, \emph{Grothendieck's constant and local models for noisy entangled quantum states},
+Phys.\ Rev.\ A \textbf{73}, 062105 (2006); arXiv:quant-ph/0606138.
+\bibitem{B} J.~Butler, \emph{grothendieck-constant-certificates}, \url{https://github.com/joe-butler-23/grothendieck-constant-certificates},
+revision 07d3c85 (28 November 2026). Public repository, not peer reviewed.
+\bibitem{BBT} J.~Bri\"et, H.~Buhrman, B.~Toner, \emph{A generalized Grothendieck inequality and nonlocal correlations that require high entanglement}, Commun.\ Math.\ Phys.\ \textbf{305}, 827--843 (2011).
+\bibitem{BV} E.~Bene, T.~V\'ertesi, \emph{Heuristic lower bounds on real Grothendieck constants of finite and infinite order}, arXiv:2609.35399 (2026). Preprint.
+\bibitem{Comp} \emph{Long-Horizon AI Research for Grothendieck Constant: A Case Study in Human-AI Mathematical Collaboration}, arXiv:2608.11195 (2026). Preprint.
+\bibitem{D} S.~Designolle, G.~Iommazzo, M.~Besan\c{c}on, S.~Knebel, P.~Gel\ss, S.~Pokutta, \emph{Improved local models and new Bell
+inequalities via Frank--Wolfe algorithms}, Phys.\ Rev.\ Research \textbf{5}, 043059 (2023).
+\bibitem{DVP} S.~Designolle, T.~V\'ertesi, S.~Pokutta, \emph{Better bounds on finite-order Grothendieck constants}, Phys.\ Rev.\ A (2026),
+doi:10.1103/m5mn-c5dx; arXiv:2409.03739.
+\bibitem{HJM} S.~Heilman, C.~Jones, G.~Malavolta, \emph{Primal/dual method for the Grothendieck constant}, arXiv:2610.10477 (2026). Preprint.
+\bibitem{Kr} J.-L.~Krivine, \emph{Constantes de Grothendieck et fonctions de type positif sur les sph\`eres}, Adv.\ Math.\ \textbf{31}, 16--30 (1979).
+\bibitem{Lem} \emph{Bounds for finite-order Grothendieck constants}, Lemmata entry 2611.00009, \url{https://lemmata.iol.berlin/abs/2611.00009},
+as of 6 December 2026 (repository revision 3e19b01). Curated online collection.
+\bibitem{MBDV} I.~M\'arton, P.~Divi\'anszky, E.~Bene, T.~V\'ertesi, \emph{Exact classical bounds of bipartite correlation Bell inequalities using improved branch-and-bound}, arXiv:2611.22893 (2026). Preprint.
+\bibitem{S} G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer.\ Math.\ Soc.\ Colloquium Publications, vol.~23 (1975).
+\bibitem{Saha} Saha, Li, Xue, Chaudhuri, Klivans, Kothari, Meka, \emph{New lower and upper bounds for the Grothendieck constant}, arXiv:2608.11158 (2026). Preprint.
+\bibitem{V} J.~Vats, \emph{grothendieck-coxeter-bounds}, \url{https://github.com/jagritvats/grothendieck-coxeter-bounds}, and Zenodo record
+doi:10.5281/zenodo.24798737 (3 December 2026). Public repository, not peer reviewed.
+\bibitem{W} Prospe Labs, \emph{kg-window-bounds}, \url{https://github.com/Prospe-Labs/kg-window-bounds}, revision e8a2253 (as of 7 December 2026)
+(\texttt{PROOF.md}, \texttt{model/}, \texttt{verify/}, \texttt{checks/}). Public repository, not peer reviewed.
+\end{thebibliography}
+\end{document}
